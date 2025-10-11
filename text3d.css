@@ -82,9 +82,7 @@ body {
   color: #f8c900;
   -webkit-text-stroke: 1px white;
 }
-.container .box span i:nth-child(3) {
-  color: #e02424;
-}
+
 .container .box span b:nth-child(2) {
   color: greenyellow;
   -webkit-text-stroke: 1px white;
