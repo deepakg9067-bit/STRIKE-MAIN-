@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>S.T.R.I.K.E. - Practice Platform</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800&family=Urbanist:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Global Styles */
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        margin: 0;
+        background: #12121e;
+        font-family: "Urbanist", sans-serif;
+        color: white;
+        padding: 2rem;
+        box-sizing: border-box;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      :root {
+        --primary-blue: #0000ff;
+        --light-blue: #00bfff;
+        --dark-base-blue: rgba(0, 0, 10, 0.85);
+        --icon-light-blue: #e0f7fa;
+        --white-core: #ffffff;
+        --border-size: 2px;
+      }
+
+      .particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.25;
+      }
+
+      .particles::before,
+      .particles::after {
+        content: "";
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: var(--light-blue);
+        border-radius: 50%;
+        box-shadow: 0 0 12px rgba(0, 191, 255, 0.7);
+        animation: starfield 12s linear infinite;
+      }
+
+      .particles::before {
+        top: 15%;
+        left: 5%;
+        animation-delay: -3s;
+      }
+
+      .particles::after {
+        top: 70%;
+        left: 85%;
+        animation-delay: -6s;
+      }
+
+      @keyframes starfield {
+        0% {
+          transform: translateY(0) translateX(0);
+          opacity: 0.6;
+        }
+        50% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(-100vh) translateX(30vw);
+          opacity: 0;
+        }
+      }
+
+      @keyframes glowPulse {
+        0%,
+        100% {
+          box-shadow: 0 0 10px rgba(0, 191, 255, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 20px rgba(0, 191, 255, 0.6);
+        }
+      }
+
+      /* Header */
+      .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: var(--dark-base-blue);
+        backdrop-filter: blur(40px);
+        z-index: 1000;
+        padding: 1.5rem 3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 6px 25px rgba(0, 191, 255, 0.2);
+      }
+
+      .logo {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2.5rem;
+        color: var(--light-blue);
+        text-shadow: 0 0 15px rgba(0, 191, 255, 0.8);
+        letter-spacing: 1px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+      }
+
+      .nav-link {
+        font-family: "Poppins", sans-serif;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.9);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .nav-link:hover {
+        color: var(--icon-light-blue);
+        text-shadow: 0 0 10px rgba(0, 191, 255, 0.6);
+        transform: translateY(-2px);
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--light-blue);
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      /* Main Container */
+      .main-container {
+        display: flex;
+        flex: 1;
+        margin-top: 100px;
+        padding: 3rem;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 320px;
+        background: var(--dark-base-blue);
+        backdrop-filter: blur(40px);
+        border-right: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 2.5rem;
+        overflow-y: auto;
+        box-shadow: 0 0 20px rgba(0, 191, 255, 0.2);
+      }
+
+      .problem-stats {
+        margin-bottom: 2.5rem;
+      }
+
+      .stat-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1.2rem;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .stat-label {
+        font-family: "Poppins", sans-serif;
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .stat-value {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--icon-light-blue);
+        text-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+      }
+
+      .difficulty-filter {
+        margin-bottom: 2.5rem;
+      }
+
+      .difficulty-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.5rem;
+        margin-bottom: 1.2rem;
+        color: white;
+        text-shadow: 0 0 15px rgba(0, 191, 255, 0.6);
+        letter-spacing: 0.5px;
+      }
+
+      .difficulty-filter input[type="radio"] {
+        display: none;
+      }
+
+      .difficulty-filter label {
+        display: block;
+        cursor: pointer;
+      }
+
+      .difficulty-btn {
+        width: 100%;
+        padding: 0.9rem;
+        margin-bottom: 0.6rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        color: rgba(255, 255, 255, 0.9);
+        font-family: "Poppins", sans-serif;
+        font-size: 1rem;
+        text-align: left;
+        transition: all 0.3s ease;
+      }
+
+      .difficulty-btn:hover {
+        background: rgba(0, 191, 255, 0.2);
+        border-color: var(--light-blue);
+        box-shadow: 0 0 15px rgba(0, 191, 255, 0.4);
+        transform: translateY(-2px);
+      }
+
+      .difficulty-filter input:checked + .difficulty-btn {
+        background: var(--light-blue);
+        box-shadow: 0 0 20px rgba(0, 191, 255, 0.6);
+        color: white;
+      }
+
+      /* Filter Logic */
+      .problem-card:not(.easy) {
+        display: none;
+      }
+      #difficulty-easy:checked ~ .main-content .problem-card.easy {
+        display: block;
+      }
+      #difficulty-medium:checked ~ .main-content .problem-card.medium {
+        display: block;
+      }
+      #difficulty-hard:checked ~ .main-content .problem-card.hard {
+        display: block;
+      }
+      #difficulty-all:checked ~ .main-content .problem-card {
+        display: block;
+      }
+
+      .topic-filter {
+        margin-bottom: 2.5rem;
+      }
+
+      .topic-btn {
+        display: block;
+        width: 100%;
+        padding: 0.7rem;
+        margin-bottom: 0.4rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: none;
+        border-radius: 8px;
+        color: rgba(255, 255, 255, 0.8);
+        font-family: "Poppins", sans-serif;
+        font-size: 0.95rem;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .topic-btn:hover {
+        background: rgba(0, 191, 255, 0.15);
+        color: var(--icon-light-blue);
+        transform: translateY(-2px);
+      }
+
+      /* Main Content */
+      .main-content {
+        flex: 1;
+        padding-left: 3rem;
+        overflow-y: auto;
+      }
+
+      .problem-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 2rem;
+      }
+
+      .problem-card {
+        position: relative;
+        background: var(--dark-base-blue);
+        backdrop-filter: blur(40px);
+        border: var(--border-size) solid var(--light-blue);
+        border-radius: 12px;
+        padding: 2rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 20px 80px rgba(0, 0, 0, 0.9);
+        animation: glowPulse 2s ease-in-out infinite;
+      }
+
+      .problem-card:hover {
+        transform: translateY(-12px) scale(1.02);
+        box-shadow: 0 25px 90px rgba(0, 191, 255, 0.3);
+        border-color: var(--icon-light-blue);
+      }
+
+      .difficulty-badge {
+        position: absolute;
+        top: 1.2rem;
+        right: 1.2rem;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-family: "Poppins", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .easy {
+        background: #10b981;
+        color: white;
+      }
+      .medium {
+        background: #f59e0b;
+        color: white;
+      }
+      .hard {
+        background: #ef4444;
+        color: white;
+      }
+
+      .problem-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.5rem;
+        margin: 0 0 0.8rem 0;
+        color: white;
+        text-shadow: 0 0 15px rgba(0, 191, 255, 0.6);
+        letter-spacing: 0.5px;
+      }
+
+      .problem-description {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 1.2rem;
+      }
+
+      .problem-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .tag {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 0.3rem 0.8rem;
+        border-radius: 14px;
+        font-family: "Poppins", sans-serif;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .problem-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1.2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .solve-btn {
+        background: var(--light-blue);
+        color: white;
+        border: none;
+        padding: 0.7rem 1.3rem;
+        border-radius: 25px;
+        font-family: "Poppins", sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 20px rgba(0, 191, 255, 0.4);
+        display: inline-block;
+      }
+
+      .solve-btn:hover {
+        background: var(--icon-light-blue);
+        color: #12121e;
+        transform: translateY(-3px) scale(1.1);
+        box-shadow: 0 8px 25px rgba(0, 191, 255, 0.6);
+      }
+
+      .problem-status {
+        font-family: "Poppins", sans-serif;
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .solved {
+        color: #39ff14;
+        text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+      }
+      .attempted {
+        color: #ffd700;
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+      }
+
+      /* Modal Overlay */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(15px);
+        z-index: 2000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .modal-overlay:target {
+        display: flex;
+        opacity: 1;
+      }
+
+      .modal-content {
+        background: var(--dark-base-blue);
+        backdrop-filter: blur(40px);
+        border: var(--border-size) solid var(--light-blue);
+        border-radius: 16px;
+        padding: 2.5rem;
+        max-width: 900px;
+        width: 90%;
+        max-height: 85vh;
+        overflow-y: auto;
+        position: relative;
+        box-shadow: 0 20px 80px rgba(0, 0, 0, 0.9);
+        animation: glowPulse 2s ease-in-out infinite;
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        background: none;
+        border: none;
+        color: var(--icon-light-blue);
+        font-size: 1.8rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .close-modal:hover {
+        color: var(--light-blue);
+        transform: scale(1.2);
+      }
+
+      .problem-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+      }
+
+      .problem-header h1 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2.8rem;
+        margin: 0 0 1.2rem 0;
+        color: white;
+        text-shadow: 0 0 15px rgba(0, 191, 255, 0.8);
+        letter-spacing: 1px;
+      }
+
+      .problem-difficulty {
+        font-family: "Poppins", sans-serif;
+        font-size: 1.1rem;
+        font-weight: 600;
+        padding: 0.6rem 1.2rem;
+        border-radius: 25px;
+        display: inline-block;
+        margin-bottom: 1.2rem;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .problem-statement {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 10px;
+        padding: 1.8rem;
+        margin-bottom: 2.5rem;
+        font-family: "Monaco", monospace;
+        font-size: 1.1rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .example-section {
+        margin-bottom: 2.5rem;
+      }
+
+      .example-header {
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        font-size: 1.1rem;
+        margin-bottom: 0.8rem;
+        color: var(--light-blue);
+        text-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+      }
+
+      .example-input,
+      .example-output {
+        background: rgba(0, 0, 0, 0.4);
+        padding: 1.2rem;
+        border-radius: 8px;
+        margin: 0.6rem 0;
+        font-family: "Monaco", monospace;
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .constraints {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 1.2rem;
+        border-radius: 10px;
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .constraints h4 {
+        font-family: "Poppins", sans-serif;
+        margin-bottom: 0.8rem;
+        color: var(--light-blue);
+        text-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+      }
+
+      .solution-hint {
+        background: var(--light-blue);
+        color: white;
+        padding: 1.2rem;
+        border-radius: 10px;
+        margin-top: 1.5rem;
+        text-align: center;
+        font-family: "Poppins", sans-serif;
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 20px rgba(0, 191, 255, 0.4);
+      }
+
+      .solution-hint:hover {
+        background: var(--icon-light-blue);
+        color: #12121e;
+        transform: scale(1.05);
+        box-shadow: 0 8px 25px rgba(0, 191, 255, 0.6);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .main-container {
+          flex-direction: column;
+          padding: 1.5rem;
+        }
+
+        .header {
+          padding: 1rem 1.5rem;
+        }
+
+        .logo {
+          font-size: 2rem;
+        }
+
+        .nav-links {
+          gap: 1.2rem;
+        }
+
+        .nav-link {
+          font-size: 1rem;
+        }
+
+        .sidebar {
+          width: 100%;
+          border-right: none;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+          padding: 1.5rem;
+        }
+
+        .main-content {
+          padding-left: 0;
+          padding-top: 1.5rem;
+        }
+
+        .problem-list {
+          grid-template-columns: 1fr;
+          gap: 1.2rem;
+        }
+
+        .problem-card {
+          padding: 1.5rem;
+        }
+
+        .problem-title {
+          font-size: 1.3rem;
+        }
+
+        .problem-description {
+          font-size: 0.95rem;
+        }
+
+        .solve-btn {
+          padding: 0.6rem 1.1rem;
+          font-size: 0.95rem;
+        }
+
+        .modal-content {
+          width: 95%;
+          padding: 1.8rem;
+        }
+
+        .problem-header h1 {
+          font-size: 2.2rem;
+        }
+
+        .problem-statement {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="particles"></div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">S.T.R.I.K.E.</div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="practice.html" class="nav-link">Practice</a>
+        <a href="community.html" class="nav-link">Community</a>
+        <a href="resourceHub.html" class="nav-link">Resources</a>
+        <a href="login.html" class="nav-link">Login</a>
+      </nav>
+    </header>
+
+    <div class="main-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="problem-stats">
+          <h3
+            style="
+              font-family: 'Bebas Neue', sans-serif;
+              margin-bottom: 1.2rem;
+              color: var(--light-blue);
+              text-shadow: 0 0 15px rgba(0, 191, 255, 0.6);
+            "
+          >
+            Stats
+          </h3>
+          <div class="stat-item">
+            <span class="stat-label">Solved</span>
+            <span class="stat-value">42/150</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Streak</span>
+            <span class="stat-value">7 days</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Points</span>
+            <span class="stat-value">1250</span>
+          </div>
+        </div>
+
+        <div class="difficulty-filter">
+          <h4 class="difficulty-title">Difficulty</h4>
+          <input type="radio" name="difficulty" id="difficulty-all" checked />
+          <label for="difficulty-all" class="difficulty-btn">All</label>
+          <input type="radio" name="difficulty" id="difficulty-easy" />
+          <label for="difficulty-easy" class="difficulty-btn">Easy</label>
+          <input type="radio" name="difficulty" id="difficulty-medium" />
+          <label for="difficulty-medium" class="difficulty-btn">Medium</label>
+          <input type="radio" name="difficulty" id="difficulty-hard" />
+          <label for="difficulty-hard" class="difficulty-btn">Hard</label>
+        </div>
+
+        <div class="topic-filter">
+          <h4 class="difficulty-title">Topics</h4>
+          <button class="topic-btn">Array</button>
+          <button class="topic-btn">String</button>
+          <button class="topic-btn">Linked List</button>
+          <button class="topic-btn">Tree</button>
+          <button class="topic-btn">Graph</button>
+          <button class="topic-btn">Dynamic Programming</button>
+          <button class="topic-btn">Sorting</button>
+          <button class="topic-btn">Searching</button>
+          <button class="topic-btn">Gen AI</button>
+          <button class="topic-btn">System Design</button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <h1
+          style="
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            color: var(--light-blue);
+            text-shadow: 0 0 20px rgba(0, 191, 255, 0.8);
+          "
+        >
+          Practice Problems
+        </h1>
+
+        <div class="problem-list">
+          <!-- Easy Problems -->
+          <div class="problem-card easy">
+            <span class="difficulty-badge easy">Easy</span>
+            <h3 class="problem-title">Two Sum</h3>
+            <p class="problem-description">
+              Given an array of integers nums and an integer target, return
+              indices of the two numbers such that they add up to target.
+            </p>
+            <div class="problem-tags">
+              <span class="tag">Array</span>
+              <span class="tag">Hash Table</span>
+            </div>
+            <div class="problem-footer">
+              <a href="#problem-two-sum" class="solve-btn">Solve</a>
+              <span class="problem-status solved">Solved</span>
+            </div>
+          </div>
+
+          <div class="problem-card easy">
+            <span class="difficulty-badge easy">Easy</span>
+            <h3 class="problem-title">Valid Parentheses</h3>
+            <p class="problem-description">
+              Given a string s containing just the characters '(', ')', '{',
+              '}', '[' and ']', determine if the input string is valid.
+            </p>
+            <div class="problem-tags">
+              <span class="tag">Stack</span>
+              <span class="tag">String</span>
+            </div>
+            <div class="problem-footer">
+              <a href="#problem-valid-parentheses" class="solve-btn">Solve</a>
+              <span class="problem-status attempted">Attempted</span>
+            </div>
+          </div>
+
+          <div class="problem-card easy">
+            <span class="difficulty-badge easy">Easy</span>
+            <h3 class="problem-title">Merge Two Sorted Lists</h3>
+            <p class="problem-description">
+              Merge two sorted linked lists and return it as a sorted list. The
+              list should be made by splicing together the nodes of the first
+              two lists.
+            </p>
+            <div class="problem-tags">
+              <span class="tag">Linked List</span>
+              <span class="tag">Recursion</span>
+            </div>
+            <div class="problem-footer">
+              <a href="#problem-merge-two-sorted-lists" class="solve-btn"
+                >Solve</a
+              >
+              <span class="problem-status">Not Attempted</span>
+            </div>
+          </div>
+
+          <div class="problem-card easy">
+            <span class="difficulty-badge easy">Easy</span>
+            <h3 class="problem-title">Palindrome Number</h3>
+            <p class="problem-description">
+              Given an integer x, return true if x is a palindrome integer.
+            </p>
+            <div class="problem-tags">
+              <span class="tag">Math</span>
+              <span class="tag">String</span>
+            </div>
+            <div class="problem-footer">
+              <a href="#problem-palindrome-number" class="solve-btn">Solve</a>
+              <span class="problem-status solved">Solved</span>
+            </div>
+          </div>
+
+          <!-- Medium Problems -->
+          <div class="problem-card medium">
+            <span class="difficulty-badge medium">Medium</span>
+            <h3 class="problem-title">
+              Longest Substring Without Repeating Characters
+            </h3>
+            <p class="problem-description">
+              Given a string s, find the length of the longest substring without
+              repeating characters.
+            </p>
+            <div class="problem-tags">
+              <span class="tag">Hash Table</span>
+              <span class="tag">String</span>
+              <span class="tag">Sliding Window</span>
+            </div>
+            <div class="problem-footer">
+              <a href="#problem-longest-substring" class="solve-btn">Solve</a>
+              <span class="problem-status solved">Solved</span>
+            </div>
+          </div>
+
+          <div class="problem-card medium">
+            <span class="difficulty-badge medium">Medium</span>
+            <h3 class="problem-title">Add Two Numbers</h3>
+            <p class="problem-description">
+              You are given two non-empty linked lists representing two
+              non-negative integers. The digits are stored in reverse order.
+            </p>
+            <div class="problem-tags">
+              <span class="tag">Linked List</span>
+              <span class="tag">Math</span>
+            </div>
+            <div class="problem-footer">
+              <a href="#problem-add-two-numbers" class="solve-btn">Solve</a>
+              <span class="problem-status">Not Attempted</span>
+            </div>
+          </div>
+
+          <div class="problem-card medium">
+            <span class="difficulty-badge medium">Medium</span>
+            <h3 class="problem-title">Container With Most Water</h3>
+            <p class="problem-description">
+              Given n non-negative integers a1, a2, ..., an, where each
+              represents a point at coordinate (i, ai). Find two lines that
+              together with x-axis forms a container.
+            </p>
+            <div class="problem-tags">
+              <span class="tag">Array</span>
+              <span class="tag">Two Pointers</span>
+            </div>
+            <div class="problem-footer">
+              <a href="#problem-container-most-water" class="solve-btn"
+                >Solve</a
+              >
+              <span class="problem-status attempted">Attempted</span>
+            </div>
+          </div>
+
+          <div class="problem-card medium">
+            <span class="difficulty-badge medium">Medium</span>
+            <h3 class="problem-title">Group Anagrams</h3>
+            <p class="problem-description">
+              Given an array of strings strs, group the anagrams together. You
+              can return the answer in any order.
+            </p>
+            <div class="problem-tags">
+              <span class="tag">Array</span>
+              <span class="tag">Hash Table</span>
+              <span class="tag">String</span>
+              <span class="tag">Sorting</span>
+            </div>
+            <div class="problem-footer">
+              <a href="#problem-group-anagrams" class="solve-btn">Solve</a>
+              <span class="problem-status">Not Attempted</span>
+            </div>
+          </div>
+
+          <!-- Hard Problems -->
+          <div class="problem-card hard">
+            <span class="difficulty-badge hard">Hard</span>
+            <h3 class="problem-title">Median of Two Sorted Arrays</h3>
+            <p class="problem-description">
+              Given two sorted arrays nums1 and nums2 of size m and n
+              respectively, return the median of the two sorted arrays.
+            </p>
+            <div class="problem-tags">
+              <span class="tag">Array</span>
+              <span class="tag">Binary Search</span>
+              <span class="tag">Divide and Conquer</span>
+            </div>
+            <div class="problem-footer">
+              <a href="#problem-median-two-sorted" class="solve-btn">Solve</a>
+              <span class="problem-status">Not Attempted</span>
+            </div>
+          </div>
+
+          <div class="problem-card hard">
+            <span class="difficulty-badge hard">Hard</span>
+            <h3 class="problem-title">Regular Expression Matching</h3>
+            <p class="problem-description">
+              Given an input string s and a pattern p, implement regular
+              expression matching with support for '.' and '*'.
+            </p>
+            <div class="problem-tags">
+              <span class="tag">String</span>
+              <span class="tag">Dynamic Programming</span>
+              <span class="tag">Backtracking</span>
+            </div>
+            <div class="problem-footer">
+              <a href="#problem-regex-matching" class="solve-btn">Solve</a>
+              <span class="problem-status">Not Attempted</span>
+            </div>
+          </div>
+
+          <div class="problem-card hard">
+            <span class="difficulty-badge hard">Hard</span>
+            <h3 class="problem-title">Merge k Sorted Lists</h3>
+            <p class="problem-description">
+              You are given an array of k linked-lists lists, each linked-list
+              is sorted in ascending order. Merge all the linked-lists into one
+              sorted linked-list.
+            </p>
+            <div class="problem-tags">
+              <span class="tag">Linked List</span>
+              <span class="tag">Divide and Conquer</span>
+              <span class="tag">Heap (Priority Queue)</span>
+            </div>
+            <div class="problem-footer">
+              <a href="#problem-merge-k-sorted" class="solve-btn">Solve</a>
+              <span class="problem-status">Not Attempted</span>
+            </div>
+          </div>
+
+          <div class="problem-card hard">
+            <span class="difficulty-badge hard">Hard</span>
+            <h3 class="problem-title">Trapping Rain Water</h3>
+            <p class="problem-description">
+              Given n non-negative integers representing an elevation map where
+              the width of each bar is 1, compute how much water it can trap
+              after raining.
+            </p>
+            <div class="problem-tags">
+              <span class="tag">Array</span>
+              <span class="tag">Two Pointers</span>
+              <span class="tag">Dynamic Programming</span>
+              <span class="tag">Stack</span>
+            </div>
+            <div class="problem-footer">
+              <a href="#problem-trapping-rain" class="solve-btn">Solve</a>
+              <span class="problem-status">Not Attempted</span>
+            </div>
+          </div>
+
+          <!-- Gen AI Problems -->
+          <div class="problem-card medium">
+            <span class="difficulty-badge medium">Medium</span>
+            <h3 class="problem-title">Text Summarization Model</h3>
+            <p class="problem-description">
+              Design a model to summarize a given text input into a concise
+              summary of at most k sentences using a transformer-based approach.
+            </p>
+            <div class="problem-tags">
+              <span class="tag">Gen AI</span>
+              <span class="tag">NLP</span>
+              <span class="tag">Transformers</span>
+            </div>
+            <div class="problem-footer">
+              <a href="#problem-text-summarization" class="solve-btn">Solve</a>
+              <span class="problem-status">Not Attempted</span>
+            </div>
+          </div>
+
+          <div class="problem-card hard">
+            <span class="difficulty-badge hard">Hard</span>
+            <h3 class="problem-title">Image Caption Generator</h3>
+            <p class="problem-description">
+              Create a model that generates descriptive captions for input
+              images using a CNN-RNN architecture or vision transformers.
+            </p>
+            <div class="problem-tags">
+              <span class="tag">Gen AI</span>
+              <span class="tag">Computer Vision</span>
+              <span class="tag">Deep Learning</span>
+            </div>
+            <div class="problem-footer">
+              <a href="#problem-image-caption" class="solve-btn">Solve</a>
+              <span class="problem-status">Not Attempted</span>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Modals -->
+      <div class="modal-overlay" id="problem-two-sum">
+        <div class="modal-content">
+          <a href="#" class="close-modal">×</a>
+          <div class="problem-header">
+            <h1>Two Sum</h1>
+            <span class="problem-difficulty easy">Easy</span>
+          </div>
+          <div class="problem-statement">
+            Given an array of integers nums and an integer target, return
+            indices of the two numbers such that they add up to target. You may
+            assume that each input would have exactly one solution, and you may
+            not use the same element twice.
+          </div>
+          <div class="example-section">
+            <h4 class="example-header">Example 1:</h4>
+            <div class="example-input">
+              Input: nums = [2,7,11,15], target = 9
+            </div>
+            <div class="example-output">Output: [0,1]</div>
+            <p style="font-size: 0.95rem; color: rgba(255, 255, 255, 0.8)">
+              Explanation: Because nums[0] + nums[1] == 9, we return [0, 1].
+            </p>
+          </div>
+          <div class="constraints">
+            <h4>Constraints:</h4>
+            <ul style="margin: 0; padding-left: 1.5rem; font-size: 0.95rem">
+              <li>2 ≤ nums.length ≤ 10⁴</li>
+              <li>-10⁹ ≤ nums[i] ≤ 10⁹</li>
+              <li>-10⁹ ≤ target ≤ 10⁹</li>
+              <li>Only one valid answer exists.</li>
+            </ul>
+          </div>
+          <a href="#" class="solution-hint">💡 Click for Solution Hint</a>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="problem-valid-parentheses">
+        <div class="modal-content">
+          <a href="#" class="close-modal">×</a>
+          <div class="problem-header">
+            <h1>Valid Parentheses</h1>
+            <span class="problem-difficulty easy">Easy</span>
+          </div>
+          <div class="problem-statement">
+            Given a string s containing just the characters '(', ')', '{', '}',
+            '[' and ']', determine if the input string is valid. An input string
+            is valid if: Open brackets must be closed by the same type of
+            brackets. Open brackets must be closed in the correct order.
+          </div>
+          <div class="example-section">
+            <h4 class="example-header">Example 1:</h4>
+            <div class="example-input">Input: s = "()"</div>
+            <div class="example-output">Output: true</div>
+          </div>
+          <div class="constraints">
+            <h4>Constraints:</h4>
+            <ul style="margin: 0; padding-left: 1.5rem; font-size: 0.95rem">
+              <li>1 ≤ s.length ≤ 10⁴</li>
+              <li>s consists of parentheses only '()[]{}'.</li>
+            </ul>
+          </div>
+          <a href="#" class="solution-hint">💡 Click for Solution Hint</a>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="problem-merge-two-sorted-lists">
+        <div class="modal-content">
+          <a href="#" class="close-modal">×</a>
+          <div class="problem-header">
+            <h1>Merge Two Sorted Lists</h1>
+            <span class="problem-difficulty easy">Easy</span>
+          </div>
+          <div class="problem-statement">
+            Merge two sorted linked lists and return it as a sorted list. The
+            list should be made by splicing together the nodes of the first two
+            lists.
+          </div>
+          <div class="example-section">
+            <h4 class="example-header">Example 1:</h4>
+            <div class="example-input">
+              Input: list1 = [1,2,4], list2 = [1,3,4]
+            </div>
+            <div class="example-output">Output: [1,1,2,3,4,4]</div>
+          </div>
+          <div class="constraints">
+            <h4>Constraints:</h4>
+            <ul style="margin: 0; padding-left: 1.5rem; font-size: 0.95rem">
+              <li>
+                The number of nodes in both lists is in the range [0, 50].
+              </li>
+              <li>-100 ≤ Node.val ≤ 100</li>
+              <li>Both list1 and list2 are sorted in non-decreasing order.</li>
+            </ul>
+          </div>
+          <a href="#" class="solution-hint">💡 Click for Solution Hint</a>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="problem-palindrome-number">
+        <div class="modal-content">
+          <a href="#" class="close-modal">×</a>
+          <div class="problem-header">
+            <h1>Palindrome Number</h1>
+            <span class="problem-difficulty easy">Easy</span>
+          </div>
+          <div class="problem-statement">
+            Given an integer x, return true if x is a palindrome integer. An
+            integer is a palindrome when it reads the same backward as forward.
+          </div>
+          <div class="example-section">
+            <h4 class="example-header">Example 1:</h4>
+            <div class="example-input">Input: x = 121</div>
+            <div class="example-output">Output: true</div>
+          </div>
+          <div class="constraints">
+            <h4>Constraints:</h4>
+            <ul style="margin: 0; padding-left: 1.5rem; font-size: 0.95rem">
+              <li>-2³¹ ≤ x ≤ 2³¹ - 1</li>
+            </ul>
+          </div>
+          <a href="#" class="solution-hint">💡 Click for Solution Hint</a>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="problem-longest-substring">
+        <div class="modal-content">
+          <a href="#" class="close-modal">×</a>
+          <div class="problem-header">
+            <h1>Longest Substring Without Repeating Characters</h1>
+            <span class="problem-difficulty medium">Medium</span>
+          </div>
+          <div class="problem-statement">
+            Given a string s, find the length of the longest substring without
+            repeating characters.
+          </div>
+          <div class="example-section">
+            <h4 class="example-header">Example 1:</h4>
+            <div class="example-input">Input: s = "abcabcbb"</div>
+            <div class="example-output">Output: 3</div>
+            <p style="font-size: 0.95rem; color: rgba(255, 255, 255, 0.8)">
+              Explanation: The answer is "abc", with the length of 3.
+            </p>
+          </div>
+          <div class="constraints">
+            <h4>Constraints:</h4>
+            <ul style="margin: 0; padding-left: 1.5rem; font-size: 0.95rem">
+              <li>0 ≤ s.length ≤ 5 * 10⁴</li>
+              <li>
+                s consists of English letters, digits, symbols and spaces.
+              </li>
+            </ul>
+          </div>
+          <a href="#" class="solution-hint">💡 Click for Solution Hint</a>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="problem-add-two-numbers">
+        <div class="modal-content">
+          <a href="#" class="close-modal">×</a>
+          <div class="problem-header">
+            <h1>Add Two Numbers</h1>
+            <span class="problem-difficulty medium">Medium</span>
+          </div>
+          <div class="problem-statement">
+            You are given two non-empty linked lists representing two
+            non-negative integers. The digits are stored in reverse order, and
+            each of their nodes contains a single digit. Add the two numbers and
+            return the sum as a linked list.
+          </div>
+          <div class="example-section">
+            <h4 class="example-header">Example 1:</h4>
+            <div class="example-input">Input: l1 = [2,4,3], l2 = [5,6,4]</div>
+            <div class="example-output">Output: [7,0,8]</div>
+            <p style="font-size: 0.95rem; color: rgba(255, 255, 255, 0.8)">
+              Explanation: 342 + 465 = 807.
+            </p>
+          </div>
+          <div class="constraints">
+            <h4>Constraints:</h4>
+            <ul style="margin: 0; padding-left: 1.5rem; font-size: 0.95rem">
+              <li>
+                The number of nodes in each linked list is in the range [1,
+                100].
+              </li>
+              <li>0 ≤ Node.val ≤ 9</li>
+              <li>
+                It is guaranteed that the list represents a number that does not
+                have leading zeros.
+              </li>
+            </ul>
+          </div>
+          <a href="#" class="solution-hint">💡 Click for Solution Hint</a>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="problem-container-most-water">
+        <div class="modal-content">
+          <a href="#" class="close-modal">×</a>
+          <div class="problem-header">
+            <h1>Container With Most Water</h1>
+            <span class="problem-difficulty medium">Medium</span>
+          </div>
+          <div class="problem-statement">
+            Given n non-negative integers a1, a2, ..., an, where each represents
+            a point at coordinate (i, ai). n vertical lines are drawn such that
+            the two endpoints of the line i is at (i, ai) and (i, 0). Find two
+            lines that together with the x-axis form a container, such that the
+            container contains the most water.
+          </div>
+          <div class="example-section">
+            <h4 class="example-header">Example 1:</h4>
+            <div class="example-input">Input: height = [1,8,6,2,5,4,8,3,7]</div>
+            <div class="example-output">Output: 49</div>
+            <p style="font-size: 0.95rem; color: rgba(255, 255, 255, 0.8)">
+              Explanation: The vertical lines at indices 1 and 8 form a
+              container that holds 49 units of water.
+            </p>
+          </div>
+          <div class="constraints">
+            <h4>Constraints:</h4>
+            <ul style="margin: 0; padding-left: 1.5rem; font-size: 0.95rem">
+              <li>n == height.length</li>
+              <li>2 ≤ n ≤ 10⁵</li>
+              <li>0 ≤ height[i] ≤ 10⁴</li>
+            </ul>
+          </div>
+          <a href="#" class="solution-hint">💡 Click for Solution Hint</a>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="problem-group-anagrams">
+        <div class="modal-content">
+          <a href="#" class="close-modal">×</a>
+          <div class="problem-header">
+            <h1>Group Anagrams</h1>
+            <span class="problem-difficulty medium">Medium</span>
+          </div>
+          <div class="problem-statement">
+            Given an array of strings strs, group the anagrams together. You can
+            return the answer in any order. An Anagram is a word or phrase
+            formed by rearranging the letters of a different word or phrase.
+          </div>
+          <div class="example-section">
+            <h4 class="example-header">Example 1:</h4>
+            <div class="example-input">
+              Input: strs = ["eat","tea","tan","ate","nat","bat"]
+            </div>
+            <div class="example-output">
+              Output: [["bat"],["nat","tan"],["ate","eat","tea"]]
+            </div>
+          </div>
+          <div class="constraints">
+            <h4>Constraints:</h4>
+            <ul style="margin: 0; padding-left: 1.5rem; font-size: 0.95rem">
+              <li>1 ≤ strs.length ≤ 10⁴</li>
+              <li>0 ≤ strs[i].length ≤ 100</li>
+              <li>strs[i] consists of lowercase English letters.</li>
+            </ul>
+          </div>
+          <a href="#" class="solution-hint">💡 Click for Solution Hint</a>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="problem-median-two-sorted">
+        <div class="modal-content">
+          <a href="#" class="close-modal">×</a>
+          <div class="problem-header">
+            <h1>Median of Two Sorted Arrays</h1>
+            <span class="problem-difficulty hard">Hard</span>
+          </div>
+          <div class="problem-statement">
+            Given two sorted arrays nums1 and nums2 of size m and n
+            respectively, return the median of the two sorted arrays.
+          </div>
+          <div class="example-section">
+            <h4 class="example-header">Example 1:</h4>
+            <div class="example-input">Input: nums1 = [1,3], nums2 = [2]</div>
+            <div class="example-output">Output: 2.00000</div>
+          </div>
+          <div class="constraints">
+            <h4>Constraints:</h4>
+            <ul style="margin: 0; padding-left: 1.5rem; font-size: 0.95rem">
+              <li>nums1.length == m</li>
+              <li>nums2.length == n</li>
+              <li>0 ≤ m, n ≤ 10⁴</li>
+              <li>1 ≤ m + n ≤ 2 * 10⁴</li>
+              <li>-10⁶ ≤ nums1[i], nums2[i] ≤ 10⁶</li>
+            </ul>
+          </div>
+          <a href="#" class="solution-hint">💡 Click for Solution Hint</a>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="problem-regex-matching">
+        <div class="modal-content">
+          <a href="#" class="close-modal">×</a>
+          <div class="problem-header">
+            <h1>Regular Expression Matching</h1>
+            <span class="problem-difficulty hard">Hard</span>
+          </div>
+          <div class="problem-statement">
+            Given an input string s and a pattern p, implement regular
+            expression matching with support for '.' and '*'. '.' Matches any
+            single character. '*' Matches zero or more of the preceding
+            character.
+          </div>
+          <div class="example-section">
+            <h4 class="example-header">Example 1:</h4>
+            <div class="example-input">Input: s = "aa", p = "a*"</div>
+            <div class="example-output">Output: true</div>
+            <p style="font-size: 0.95rem; color: rgba(255, 255, 255, 0.8)">
+              Explanation: 'a*' matches any sequence of 'a', including "aa".
+            </p>
+          </div>
+          <div class="constraints">
+            <h4>Constraints:</h4>
+            <ul style="margin: 0; padding-left: 1.5rem; font-size: 0.95rem">
+              <li>1 ≤ s.length, p.length ≤ 20</li>
+              <li>s contains only lowercase English letters.</li>
+              <li>p contains only lowercase English letters, '.', and '*'.</li>
+            </ul>
+          </div>
+          <a href="#" class="solution-hint">💡 Click for Solution Hint</a>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="problem-merge-k-sorted">
+        <div class="modal-content">
+          <a href="#" class="close-modal">×</a>
+          <div class="problem-header">
+            <h1>Merge k Sorted Lists</h1>
+            <span class="problem-difficulty hard">Hard</span>
+          </div>
+          <div class="problem-statement">
+            You are given an array of k linked-lists lists, each linked-list is
+            sorted in ascending order. Merge all the linked-lists into one
+            sorted linked-list and return it.
+          </div>
+          <div class="example-section">
+            <h4 class="example-header">Example 1:</h4>
+            <div class="example-input">
+              Input: lists = [[1,4,5],[1,3,4],[2,6]]
+            </div>
+            <div class="example-output">Output: [1,1,2,3,4,4,5,6]</div>
+          </div>
+          <div class="constraints">
+            <h4>Constraints:</h4>
+            <ul style="margin: 0; padding-left: 1.5rem; font-size: 0.95rem">
+              <li>k == lists.length</li>
+              <li>0 ≤ k ≤ 10⁴</li>
+              <li>0 ≤ The number of nodes in each linked list ≤ 500</li>
+              <li>-10⁴ ≤ Node.val ≤ 10⁴</li>
+            </ul>
+          </div>
+          <a href="#" class="solution-hint">💡 Click for Solution Hint</a>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="problem-trapping-rain">
+        <div class="modal-content">
+          <a href="#" class="close-modal">×</a>
+          <div class="problem-header">
+            <h1>Trapping Rain Water</h1>
+            <span class="problem-difficulty hard">Hard</span>
+          </div>
+          <div class="problem-statement">
+            Given n non-negative integers representing an elevation map where
+            the width of each bar is 1, compute how much water it can trap after
+            raining.
+          </div>
+          <div class="example-section">
+            <h4 class="example-header">Example 1:</h4>
+            <div class="example-input">
+              Input: height = [0,1,0,2,1,0,1,3,2,1,2,1]
+            </div>
+            <div class="example-output">Output: 6</div>
+            <p style="font-size: 0.95rem; color: rgba(255, 255, 255, 0.8)">
+              Explanation: The elevation map is represented by array
+              [0,1,0,2,1,0,1,3,2,1,2,1]. In this case, 6 units of rain water are
+              being trapped.
+            </p>
+          </div>
+          <div class="constraints">
+            <h4>Constraints:</h4>
+            <ul style="margin: 0; padding-left: 1.5rem; font-size: 0.95rem">
+              <li>n == height.length</li>
+              <li>1 ≤ n ≤ 2 * 10⁴</li>
+              <li>0 ≤ height[i] ≤ 10⁵</li>
+            </ul>
+          </div>
+          <a href="#" class="solution-hint">💡 Click for Solution Hint</a>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="problem-text-summarization">
+        <div class="modal-content">
+          <a href="#" class="close-modal">×</a>
+          <div class="problem-header">
+            <h1>Text Summarization Model</h1>
+            <span class="problem-difficulty medium">Medium</span>
+          </div>
+          <div class="problem-statement">
+            Design a model to summarize a given text input into a concise
+            summary of at most k sentences using a transformer-based approach.
+            The model should preserve key information and maintain coherence.
+          </div>
+          <div class="example-section">
+            <h4 class="example-header">Example 1:</h4>
+            <div class="example-input">
+              Input: A long article about climate change impacts...
+            </div>
+            <div class="example-output">
+              Output: Climate change causes rising temperatures and extreme
+              weather.
+            </div>
+          </div>
+          <div class="constraints">
+            <h4>Constraints:</h4>
+            <ul style="margin: 0; padding-left: 1.5rem; font-size: 0.95rem">
+              <li>1 ≤ k ≤ 5</li>
+              <li>Input text length ≤ 10⁵ characters</li>
+              <li>Output summary length ≤ k sentences</li>
+            </ul>
+          </div>
+          <a href="#" class="solution-hint">💡 Click for Solution Hint</a>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="problem-image-caption">
+        <div class="modal-content">
+          <a href="#" class="close-modal">×</a>
+          <div class="problem-header">
+            <h1>Image Caption Generator</h1>
+            <span class="problem-difficulty hard">Hard</span>
+          </div>
+          <div class="problem-statement">
+            Create a model that generates descriptive captions for input images
+            using a CNN-RNN architecture or vision transformers. The captions
+            should be accurate and contextually relevant.
+          </div>
+          <div class="example-section">
+            <h4 class="example-header">Example 1:</h4>
+            <div class="example-input">
+              Input: Image of a dog running in a park
+            </div>
+            <div class="example-output">
+              Output: A golden retriever runs joyfully in a green park.
+            </div>
+          </div>
+          <div class="constraints">
+            <h4>Constraints:</h4>
+            <ul style="margin: 0; padding-left: 1.5rem; font-size: 0.95rem">
+              <li>Image resolution ≤ 512x512 pixels</li>
+              <li>Caption length ≤ 20 words</li>
+            </ul>
+          </div>
+          <a href="#" class="solution-hint">💡 Click for Solution Hint</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
