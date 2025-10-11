@@ -87,6 +87,7 @@ body {
 }
 .container .box span b:nth-child(2) {
   color: greenyellow;
+  -webkit-text-stroke: 1px white;
 }
 
 /* Responsive adjustments for smaller screens */
