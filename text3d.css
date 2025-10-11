@@ -39,7 +39,7 @@ body {
 .container .box span {
   position: absolute;
   color: #fff;
-  font-size: 4.5em;
+  font-size: 4em;
   white-space: nowrap;
   text-transform: uppercase;
   font-weight: 900;
@@ -47,14 +47,22 @@ body {
   transform-style: preserve-3d;
   text-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
   transform: translate(-50%, -50%) rotateX(calc(var(--i) * 22.5deg))
-    translateZ(140px);
+    translateZ(200px);
+  /* letter-spacing: 10px; */
+  line-height: 0.76em;
   /* color: red; */
 }
+
 .container .box span i:nth-child(1) {
   font-style: initial;
-  color: #ff246f;
+  color: #8b5cf6;
 }
-.container .box span i:nth-child(2) {
+.container .box span i:nth-child(3) {
+  font-style: initial;
+  color: #8b5cf6;
+}
+.container .box span b:nth-child(2) {
   font-stretch: initial;
-  color: #12b5ff;
+  color: #ff5656;
+  color: #f8c900;
 }
