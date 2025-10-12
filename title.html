@@ -9,6 +9,7 @@
       rel="stylesheet"
     />
     <style>
+      /* Base styles and resets */
       * {
         margin: 0;
         padding: 0;
@@ -22,6 +23,7 @@
         overflow-x: hidden;
       }
 
+      /* Full-screen intro overlay */
       .section997-intro {
         position: fixed;
         top: 0;
@@ -35,14 +37,85 @@
         align-items: center;
         z-index: 1000;
         opacity: 1;
-        animation: fadeOut 1s ease-in-out 4.5s forwards;
+        /* UPDATED: Single animation handles climax, shake, and fade-out */
+        animation: cinematicClimax 5s forwards;
       }
 
-      .section997-intro.hidden {
-        opacity: 0;
-        pointer-events: none;
+      /* Screen shake keyframes */
+      @keyframes screenShake {
+        0% {
+          transform: translate(1px, 1px);
+        }
+        25% {
+          transform: translate(-1px, -3px);
+        }
+        50% {
+          transform: translate(3px, 3px);
+        }
+        75% {
+          transform: translate(-3px, -1px);
+        }
+        100% {
+          transform: translate(0, 0);
+        }
       }
 
+      /* UPDATED: Combined keyframes for the entire final sequence */
+      @keyframes cinematicClimax {
+        /* 0% to 75% (0s to 3.75s): Hold state (Letters, Loading, Lightning Build) */
+        0% {
+          opacity: 1;
+          transform: scale(1);
+          background: #080818;
+        }
+        75% {
+          opacity: 1;
+          transform: scale(1);
+          background: #080818;
+        }
+
+        /* 76% (3.8s): CLIMAX - Full Screen Flash and Shake Start */
+        76% {
+          /* Shake Start */
+          transform: translate(1px, 1px);
+          /* Flash effect by changing background color */
+          background: radial-gradient(
+            circle at center,
+            rgba(255, 255, 255, 1) 0%,
+            rgba(8, 8, 24, 1) 50%
+          );
+        }
+
+        /* 77% - 80% (3.85s - 4.0s): Shake Continues, Background resets */
+        77% {
+          transform: translate(-1px, -3px);
+          background: #080818;
+        }
+        78% {
+          transform: translate(3px, 3px);
+        }
+        79% {
+          transform: translate(-3px, -1px);
+        }
+        80% {
+          transform: translate(0, 0);
+        } /* Shake End */
+
+        /* 85% (4.25s): Start Fade Out / Zoom */
+        85% {
+          opacity: 1;
+          transform: scale(1);
+        }
+
+        /* 100% (5.0s): Fade Out End */
+        100% {
+          opacity: 0;
+          transform: scale(1.05);
+          pointer-events: none;
+        }
+      }
+
+      /* Powered by text animation */
       .section997-powered {
         font-family: "Bebas Neue", sans-serif;
         font-size: 2rem;
@@ -68,6 +141,7 @@
         }
       }
 
+      /* Logo container and drop shadow */
       .section997-intro-logo {
         width: 600px;
         height: 150px;
@@ -76,8 +150,10 @@
         align-items: center;
         filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.6));
         margin-top: 20px;
+        z-index: 10;
       }
 
+      /* Individual letter styling and animation start state */
       .section997-letter {
         font-family: "Bebas Neue", sans-serif;
         font-size: 100px;
@@ -89,32 +165,35 @@
         transform: translateY(100px);
       }
 
-      .section997-letter:nth-child(1) {
-        animation: rise 2s ease-in-out 1.5s forwards;
-      }
-      .section997-letter:nth-child(2) {
-        animation: rise 2s ease-in-out 1.7s forwards;
-      }
-      .section997-letter:nth-child(3) {
-        animation: rise 2s ease-in-out 1.9s forwards;
-      }
-      .section997-letter:nth-child(4) {
-        animation: rise 2s ease-in-out 2.1s forwards;
-      }
-      .section997-letter:nth-child(5) {
-        animation: rise 2s ease-in-out 2.3s forwards;
-      }
-      .section997-letter:nth-child(6) {
-        animation: rise 2s ease-in-out 2.5s forwards;
+      /* Flicker effect for the letters when they land */
+      @keyframes flicker {
+        0%,
+        19%,
+        21%,
+        23%,
+        25%,
+        54%,
+        56%,
+        100% {
+          opacity: 1;
+        }
+        20%,
+        24%,
+        55% {
+          opacity: 0.8;
+          text-shadow: 0 0 10px rgba(139, 92, 246, 0.9),
+            0 0 20px rgba(0, 0, 255, 0.7);
+        }
       }
 
+      /* Subtler rise for the 'STRIKE' letters */
       @keyframes rise {
         0% {
-          transform: translateY(100px);
+          transform: translateY(50px);
           opacity: 0;
         }
-        50% {
-          transform: translateY(-20px);
+        70% {
+          transform: translateY(-5px);
           opacity: 1;
         }
         100% {
@@ -123,6 +202,47 @@
         }
       }
 
+      /* Thunder/Lightning SVG styling and animation */
+      .section997-thunder {
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 5;
+        opacity: 0;
+        /* Animation: Build up (1s) then massive flash (0.3s) */
+        animation: lightningBuildUp 1s ease-in-out 2.5s forwards,
+          lightningFlash 0.3s steps(1, end) 3.7s 2 alternate forwards;
+      }
+
+      /* Lightning build-up phase */
+      @keyframes lightningBuildUp {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(0.5);
+        }
+        100% {
+          opacity: 0.8;
+          transform: translate(-50%, -50%) scale(1);
+          filter: drop-shadow(0 0 20px #ffffff);
+        }
+      }
+
+      /* Lightning final flash keyframes */
+      @keyframes lightningFlash {
+        0% {
+          opacity: 0.9;
+          filter: drop-shadow(0 0 10px #8b5cf6);
+        }
+        100% {
+          opacity: 1;
+          filter: drop-shadow(0 0 80px #ffffff) drop-shadow(0 0 100px #0000ff);
+        }
+      }
+
+      /* Loading text and container styles */
       .section997-loading {
         font-family: "Bebas Neue", sans-serif;
         font-size: 2rem;
@@ -130,14 +250,54 @@
         text-shadow: 0 0 10px rgba(139, 92, 246, 0.6);
         margin-top: 20px;
         opacity: 0;
-        animation: loadingFade 2s ease-in-out 1.5s forwards;
+        animation: loadingFade 1.5s ease-in-out 1.5s forwards;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
       }
 
-      .section997-loading::after {
-        content: "1%";
-        animation: loadPercent 2s linear 1.5s forwards;
+      /* Loading bar container */
+      .section997-progress-container {
+        width: 300px;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+        overflow: hidden;
+        box-shadow: 0 0 5px rgba(139, 92, 246, 0.3);
+        transform: translateY(10px);
+        opacity: 0;
+        animation: loadingBarFade 0.5s ease-out 2s forwards;
       }
 
+      @keyframes loadingBarFade {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Loading bar fill element */
+      .section997-progress-bar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(to right, #8b5cf6, #0000ff);
+        /* UPDATED: Smooth CSS-only progress bar fill */
+        animation: progressFill 2.3s linear 1.5s forwards;
+      }
+
+      /* NEW: CSS animation for the progress bar width (simulates smooth loading) */
+      @keyframes progressFill {
+        0% {
+          width: 0%;
+        }
+        100% {
+          width: 100%;
+        }
+      }
+
+      /* Loading text fade in */
       @keyframes loadingFade {
         0% {
           opacity: 0;
@@ -147,117 +307,20 @@
         }
       }
 
-      @keyframes loadPercent {
-        0% {
-          content: "1%";
-        }
-        10% {
-          content: "10%";
-        }
-        20% {
-          content: "20%";
-        }
-        30% {
-          content: "30%";
-        }
-        40% {
-          content: "40%";
-        }
-        50% {
-          content: "50%";
-        }
-        60% {
-          content: "60%";
-        }
-        70% {
-          content: "70%";
-        }
-        80% {
-          content: "80%";
-        }
-        90% {
-          content: "90%";
-        }
-        100% {
-          content: "100%";
-        }
-      }
-
-      @keyframes fadeOut {
-        to {
-          opacity: 0;
-          pointer-events: none;
-        }
-      }
-
-      .section997-particles {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        z-index: 1;
-      }
-
-      .section997-particle {
-        position: absolute;
-        background: rgba(139, 92, 246, 0.4);
-        border-radius: 50%;
-        width: 6px;
-        height: 6px;
-        animation: float 8s infinite ease-in-out;
-      }
-
-      .section997-particle:nth-child(1) {
-        left: 10%;
-        animation-delay: 0s;
-      }
-      .section997-particle:nth-child(2) {
-        left: 20%;
-        animation-delay: 0.5s;
-      }
-      .section997-particle:nth-child(3) {
-        left: 30%;
-        animation-delay: 1s;
-      }
-      .section997-particle:nth-child(4) {
-        left: 40%;
-        animation-delay: 1.5s;
-      }
-      .section997-particle:nth-child(5) {
-        left: 50%;
-        animation-delay: 2s;
-      }
-      .section997-particle:nth-child(6) {
-        left: 60%;
-        animation-delay: 2.5s;
-      }
-      .section997-particle:nth-child(7) {
-        left: 70%;
-        animation-delay: 3s;
-      }
-      .section997-particle:nth-child(8) {
-        left: 80%;
-        animation-delay: 3.5s;
-      }
-      .section997-particle:nth-child(9) {
-        left: 90%;
-        animation-delay: 4s;
-      }
-
-      @keyframes float {
+      /* Glow pulse keyframes */
+      @keyframes glowPulse {
         0%,
         100% {
-          transform: translateY(0);
-          opacity: 0.5;
+          filter: blur(100px);
+          opacity: 1;
         }
         50% {
-          transform: translateY(-100vh);
-          opacity: 0.2;
+          filter: blur(130px);
+          opacity: 0.9;
         }
       }
 
+      /* Subtle background glow effect - Added pulsing animation */
       .section997-glow {
         position: absolute;
         top: 0;
@@ -280,11 +343,14 @@
         pointer-events: none;
         z-index: 0;
         filter: blur(100px);
+        animation: glowPulse 2s infinite alternate;
       }
 
+      /* Main content section */
       .section997-main-content {
         opacity: 0;
-        animation: fadeIn 1s ease-in-out 4.5s forwards;
+        /* Match the fade-out from the cinematicClimax animation (starts at 4.25s) */
+        animation: fadeIn 0.7s ease-in-out 4.25s forwards;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -293,16 +359,19 @@
         background: #000;
       }
 
-      .section997-main-content.visible {
-        opacity: 1;
-      }
-
+      /* Main content fade in and scale (Premium Transition) */
       @keyframes fadeIn {
-        to {
+        0% {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        100% {
           opacity: 1;
+          transform: scale(1);
         }
       }
 
+      /* Hello text styling */
       .section997-hello {
         font-family: "Bebas Neue", sans-serif;
         font-size: 12rem;
@@ -317,9 +386,24 @@
     </style>
   </head>
   <body>
+    <!-- Intro splash screen -->
     <div class="section997-intro" id="intro">
       <div class="section997-glow"></div>
       <div class="section997-powered">Powered by Coder Army</div>
+
+      <!-- Thunder/Lightning SVG Animation -->
+      <svg class="section997-thunder" viewBox="0 0 100 100">
+        <path
+          d="M 40 0 L 40 35 L 20 35 L 60 100 L 60 65 L 80 65 Z"
+          fill="rgba(255, 255, 255, 0.5)"
+          stroke="#FFFFFF"
+          stroke-width="5"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <!-- SVG Logo for the word "STRIKE" -->
       <svg class="section997-intro-logo" viewBox="0 0 600 150">
         <defs>
           <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -327,29 +411,87 @@
             <stop offset="100%" style="stop-color: #0000ff; stop-opacity: 1" />
           </linearGradient>
         </defs>
-        <text x="50" y="100" class="section997-letter">S</text>
-        <text x="150" y="100" class="section997-letter">T</text>
-        <text x="250" y="100" class="section997-letter">R</text>
-        <text x="350" y="100" class="section997-letter">I</text>
-        <text x="400" y="100" class="section997-letter">K</text>
-        <text x="500" y="100" class="section997-letter">E</text>
+        <!-- Letter rise and flicker animations are timed with delays -->
+        <text
+          x="50"
+          y="100"
+          class="section997-letter"
+          style="
+            animation: rise 0.8s ease-out 1.5s forwards,
+              flicker 0.5s linear 2.3s 3 alternate;
+          "
+        >
+          S
+        </text>
+        <text
+          x="135"
+          y="100"
+          class="section997-letter"
+          style="
+            animation: rise 0.8s ease-out 1.7s forwards,
+              flicker 0.5s linear 2.5s 3 alternate;
+          "
+        >
+          T
+        </text>
+        <text
+          x="220"
+          y="100"
+          class="section997-letter"
+          style="
+            animation: rise 0.8s ease-out 1.9s forwards,
+              flicker 0.5s linear 2.7s 3 alternate;
+          "
+        >
+          R
+        </text>
+        <text
+          x="305"
+          y="100"
+          class="section997-letter"
+          style="
+            animation: rise 0.8s ease-out 2.1s forwards,
+              flicker 0.5s linear 2.9s 3 alternate;
+          "
+        >
+          I
+        </text>
+        <text
+          x="390"
+          y="100"
+          class="section997-letter"
+          style="
+            animation: rise 0.8s ease-out 2.3s forwards,
+              flicker 0.5s linear 3.1s 3 alternate;
+          "
+        >
+          K
+        </text>
+        <text
+          x="475"
+          y="100"
+          class="section997-letter"
+          style="
+            animation: rise 0.8s ease-out 2.5s forwards,
+              flicker 0.5s linear 3.3s 3 alternate;
+          "
+        >
+          E
+        </text>
       </svg>
-      <div class="section997-loading">Loading</div>
-      <div class="section997-particles">
-        <div class="section997-particle"></div>
-        <div class="section997-particle"></div>
-        <div class="section997-particle"></div>
-        <div class="section997-particle"></div>
-        <div class="section997-particle"></div>
-        <div class="section997-particle"></div>
-        <div class="section997-particle"></div>
-        <div class="section997-particle"></div>
-        <div class="section997-particle"></div>
+
+      <!-- Loading text and progress bar container -->
+      <div class="section997-loading">
+        Loading 100%
+        <div class="section997-progress-container">
+          <div class="section997-progress-bar"></div>
+        </div>
       </div>
     </div>
 
+    <!-- Main page content (hidden until intro animation finishes) -->
     <div class="section997-main-content" id="main-content">
-      <h1 class="section997-hello">Hello</h1>
+      <h1 class="section997-hello">HELLO</h1>
     </div>
   </body>
 </html>

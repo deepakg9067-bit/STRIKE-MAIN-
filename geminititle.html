@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hello Page</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Base styles and resets */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Bebas Neue", sans-serif;
+        background: #000;
+        color: #fff;
+        overflow-x: hidden;
+      }
+
+      /* Full-screen intro overlay */
+      .section997-intro {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: #080818;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 1;
+        /* Start fadeOut at 4 seconds for cinematic timing */
+        animation: fadeOut 1s ease-in-out 4s forwards;
+      }
+
+      /* Powered by text animation */
+      .section997-powered {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2rem;
+        font-weight: 400;
+        color: #ffffff;
+        text-shadow: 0 0 10px rgba(139, 92, 246, 0.6);
+        opacity: 0;
+        animation: poweredFade 1.5s ease-in-out forwards;
+      }
+
+      @keyframes poweredFade {
+        0% {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+      }
+
+      /* Logo container and drop shadow */
+      .section997-intro-logo {
+        width: 600px;
+        height: 150px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.6));
+        margin-top: 20px;
+        z-index: 10; /* Ensure logo is above the thunder effect */
+      }
+
+      /* Individual letter styling and animation start state */
+      .section997-letter {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 100px;
+        font-weight: 400;
+        fill: url(#gradient);
+        stroke: #ffffff;
+        stroke-width: 1;
+        opacity: 0;
+        transform: translateY(100px);
+      }
+
+      /* Flicker effect for the letters when they land */
+      @keyframes flicker {
+        0%,
+        19%,
+        21%,
+        23%,
+        25%,
+        54%,
+        56%,
+        100% {
+          opacity: 1;
+        }
+        20%,
+        24%,
+        55% {
+          opacity: 0.8;
+          /* Creates a quick shadow shift effect */
+          text-shadow: 0 0 10px rgba(139, 92, 246, 0.9),
+            0 0 20px rgba(0, 0, 255, 0.7);
+        }
+      }
+
+      /* Subtler rise for the 'STRIKE' letters */
+      @keyframes rise {
+        0% {
+          transform: translateY(50px); /* Reduced initial distance */
+          opacity: 0;
+        }
+        70% {
+          transform: translateY(-5px); /* Subtler small bounce up */
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(0); /* Final resting position */
+          opacity: 1;
+        }
+      }
+
+      /* Thunder/Lightning SVG styling and animation */
+      .section997-thunder {
+        position: absolute;
+        width: 250px; /* Increased size */
+        height: 250px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 5;
+        opacity: 0;
+        /* Animation: Build up glow (1s) then massive flash (0.3s) */
+        animation: lightningBuildUp 1s ease-in-out 2.5s forwards,
+          lightningFlash 0.3s steps(1, end) 3.7s 2 alternate forwards;
+      }
+
+      /* Lightning build-up phase */
+      @keyframes lightningBuildUp {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(0.5);
+        }
+        100% {
+          opacity: 0.8;
+          transform: translate(-50%, -50%) scale(1);
+        }
+      }
+
+      /* UPDATED: Lightning final flash uses purple/blue glow to match theme */
+      @keyframes lightningFlash {
+        0% {
+          opacity: 0.9;
+          filter: drop-shadow(
+            0 0 10px #8b5cf6
+          ); /* Start with theme color shadow */
+        }
+        100% {
+          opacity: 1;
+          /* Explosive flash using white, purple, and blue shadows */
+          filter: drop-shadow(0 0 80px #ffffff) drop-shadow(0 0 100px #0000ff);
+        }
+      }
+
+      /* Loading text animation */
+      .section997-loading {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2rem;
+        color: #ffffff;
+        text-shadow: 0 0 10px rgba(139, 92, 246, 0.6);
+        margin-top: 20px;
+        opacity: 0;
+        /* Start fade in at 1.5s, ends at 3.0s */
+        animation: loadingFade 1.5s ease-in-out 1.5s forwards;
+      }
+
+      /* Loading text fade in */
+      @keyframes loadingFade {
+        0% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      /* Intro screen fade out and zoom (Premium Transition) */
+      @keyframes fadeOut {
+        0% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(1.05); /* Slight zoom out while fading */
+          pointer-events: none;
+        }
+      }
+
+      /* Glow pulse keyframes */
+      @keyframes glowPulse {
+        0%,
+        100% {
+          filter: blur(100px);
+          opacity: 1;
+        }
+        50% {
+          filter: blur(130px);
+          opacity: 0.9;
+        }
+      }
+
+      /* Subtle background glow effect - Added pulsing animation */
+      .section997-glow {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        height: 100vh;
+        background: radial-gradient(
+          circle at top center,
+          #ffffff 10%,
+          rgba(255, 255, 255, 0.5) 3%,
+          rgba(139, 92, 246, 0.2) 6%,
+          #8b5cf6 15%,
+          rgba(139, 92, 246, 0.6) 20%,
+          #5b21b6 20%,
+          #0000ff 35%,
+          rgba(0, 0, 255, 0.5) 60%,
+          #000000 65%
+        );
+        pointer-events: none;
+        z-index: 0;
+        filter: blur(100px);
+        /* Applying new pulsing effect */
+        animation: glowPulse 2s infinite alternate;
+      }
+
+      /* Main content section */
+      .section997-main-content {
+        opacity: 0;
+        /* Match the fadeOut delay */
+        animation: fadeIn 1s ease-in-out 4s forwards;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        width: 100%;
+        background: #000;
+      }
+
+      /* Main content fade in and scale (Premium Transition) */
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.95); /* Start slightly smaller */
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* Hello text styling */
+      .section997-hello {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 12rem;
+        font-weight: 400;
+        background: linear-gradient(to right, #8b5cf6, #0000ff);
+        background-clip: text;
+        color: transparent;
+        text-align: center;
+        letter-spacing: 0.05em;
+        text-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+        animation: fadeIn 1s ease-in-out 4s forwards;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Intro splash screen -->
+    <div class="section997-intro" id="intro">
+      <div class="section997-glow"></div>
+      <div class="section997-powered">Powered by Coder Army</div>
+
+      <!-- Thunder/Lightning SVG Animation -->
+      <svg class="section997-thunder" viewBox="0 0 100 100">
+        <!-- UPDATED: Stroke color changed to purple (#8b5cf6) to match the theme -->
+        <path
+          d="M 40 0 L 40 35 L 20 35 L 60 100 L 60 65 L 80 65 Z"
+          fill="none"
+          stroke="#8b5cf6"
+          stroke-width="5"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <!-- SVG Logo for the word "STRIKE" -->
+      <svg class="section997-intro-logo" viewBox="0 0 600 150">
+        <defs>
+          <!-- Original gradient for STRIKE text -->
+          <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color: #8b5cf6; stop-opacity: 1" />
+            <stop offset="100%" style="stop-color: #0000ff; stop-opacity: 1" />
+          </linearGradient>
+        </defs>
+        <!-- Updated: Faster rise (0.8s) and shorter initial distance for a more punchy, subtle drop-in. -->
+        <text
+          x="50"
+          y="100"
+          class="section997-letter"
+          style="
+            animation: rise 0.8s ease-out 1.5s forwards,
+              flicker 0.5s linear 2.3s 3 alternate;
+          "
+        >
+          S
+        </text>
+        <text
+          x="135"
+          y="100"
+          class="section997-letter"
+          style="
+            animation: rise 0.8s ease-out 1.7s forwards,
+              flicker 0.5s linear 2.5s 3 alternate;
+          "
+        >
+          T
+        </text>
+        <text
+          x="220"
+          y="100"
+          class="section997-letter"
+          style="
+            animation: rise 0.8s ease-out 1.9s forwards,
+              flicker 0.5s linear 2.7s 3 alternate;
+          "
+        >
+          R
+        </text>
+        <text
+          x="305"
+          y="100"
+          class="section997-letter"
+          style="
+            animation: rise 0.8s ease-out 2.1s forwards,
+              flicker 0.5s linear 2.9s 3 alternate;
+          "
+        >
+          I
+        </text>
+        <text
+          x="390"
+          y="100"
+          class="section997-letter"
+          style="
+            animation: rise 0.8s ease-out 2.3s forwards,
+              flicker 0.5s linear 3.1s 3 alternate;
+          "
+        >
+          K
+        </text>
+        <text
+          x="475"
+          y="100"
+          class="section997-letter"
+          style="
+            animation: rise 0.8s ease-out 2.5s forwards,
+              flicker 0.5s linear 3.3s 3 alternate;
+          "
+        >
+          E
+        </text>
+      </svg>
+
+      <!-- UPDATED: Added a span for the JavaScript counter -->
+      <div class="section997-loading">
+        Loading <span id="load-counter">0%</span>
+      </div>
+    </div>
+
+    <!-- Main page content (hidden until intro animation finishes) -->
+    <div class="section997-main-content" id="main-content">
+      <h1 class="section997-hello">HELLO</h1>
+    </div>
+
+    <script>
+      /**
+       * Smoothly animates the loading counter from 0% to 100% using requestAnimationFrame.
+       * The animation duration and delay are synchronized with the CSS loadingFade animation.
+       */
+      function updateLoadingCounter() {
+        const counterElement = document.getElementById("load-counter");
+        if (!counterElement) return;
+
+        const delay = 1500; // Delay before counter starts (matches loadingFade CSS delay)
+        const duration = 1500; // Duration of the count (matches loadingFade CSS duration)
+
+        // Start the counting animation after the delay
+        setTimeout(() => {
+          const startTime = performance.now();
+
+          function step(currentTime) {
+            const elapsed = currentTime - startTime;
+            // Calculate progress (clamped between 0 and 1)
+            const progress = Math.min(1, elapsed / duration);
+            // Linearly map progress to a percentage value (0 to 100)
+            const value = Math.floor(progress * 100);
+
+            counterElement.textContent = value + "%";
+
+            // Continue animation until 100% is reached
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            }
+          }
+
+          requestAnimationFrame(step);
+        }, delay);
+      }
+
+      // Run the counter setup after a brief moment to ensure elements are ready
+      setTimeout(updateLoadingCounter, 100);
+    </script>
+  </body>
+</html>

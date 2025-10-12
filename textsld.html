@@ -3,12 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Enhanced Hello Page</title>
+    <title>Hello Page</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
       rel="stylesheet"
     />
     <style>
+      /* Base styles and resets */
       * {
         margin: 0;
         padding: 0;
@@ -20,42 +21,129 @@
         background: #000;
         color: #fff;
         overflow-x: hidden;
-        min-height: 100vh;
       }
 
+      /* Full-screen intro overlay */
       .section997-intro {
         position: fixed;
         top: 0;
         left: 0;
         width: 100%;
         height: 100vh;
-        background: #080818;
+        /* Base background color is solid black for layers */
+        background-color: #080818;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
         z-index: 1000;
         opacity: 1;
-        transition: opacity 1s ease-in-out;
+
+        /* Total animation time is 4.0s, controlling the entire sequence */
+        animation: finalFadeOut 4s forwards;
       }
 
-      .section997-intro.hidden {
-        opacity: 0;
+      /* NEW: Glow pulse keyframes for the permanent background element */
+      @keyframes glowPulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.9;
+        }
+      }
+
+      /* REINTRODUCED: Background Glow Element (now separate from content) */
+      .section997-glow {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        height: 100vh;
+        /* Complex radial gradient background */
+        background: radial-gradient(
+          circle at top center,
+          #ffffff 10%,
+          rgba(255, 255, 255, 0.5) 3%,
+          rgba(139, 92, 246, 0.2) 6%,
+          #8b5cf6 15%,
+          rgba(139, 92, 246, 0.6) 20%,
+          #5b21b6 20%,
+          #0000ff 35%,
+          rgba(0, 0, 255, 0.5) 60%,
+          #000000 65%
+        );
         pointer-events: none;
+        z-index: 0; /* Keep it behind all text and logos */
+        filter: blur(100px); /* ONLY this element is blurred */
+        animation: glowPulse 2s infinite alternate;
       }
 
+      /* CINEMATIC CLIMAX ANIMATION */
+      @keyframes finalFadeOut {
+        /* 0% to 70% (0s to 2.8s): Static state */
+        0% {
+          opacity: 1;
+          transform: scale(1);
+          background-image: none;
+          filter: none;
+        }
+        70% {
+          opacity: 1;
+          transform: scale(1);
+          background-image: none;
+          filter: none;
+        }
+
+        /* 87.5% (3.5s): CLIMAX - Full Screen Flash */
+        87.5% {
+          /* This flash covers the entire screen, including the glow element */
+          background-image: radial-gradient(
+            circle at center,
+            rgba(255, 255, 255, 1) 0%,
+            rgba(8, 8, 24, 1) 50%
+          );
+          filter: brightness(
+            3
+          ); /* Apply brightness filter to everything for max flash */
+        }
+
+        /* 90% (3.6s): Transition begins - Reset filter and start zoom out */
+        90% {
+          opacity: 1;
+          transform: scale(1);
+          background-image: none; /* Background reverts to #080818 */
+          filter: none;
+        }
+
+        /* 100% (4.0s): Fade Out End */
+        100% {
+          opacity: 0;
+          transform: scale(1.05);
+          pointer-events: none;
+          background-image: none;
+          filter: none;
+        }
+      }
+
+      /* Powered by text animation - Quick reveal and hide */
       .section997-powered {
-        font-size: clamp(1.5rem, 4vw, 2.5rem);
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2rem;
+        font-weight: 400;
         color: #ffffff;
-        text-shadow: 0 0 15px rgba(139, 92, 246, 0.8);
+        text-shadow: 0 0 10px rgba(139, 92, 246, 0.6);
         opacity: 0;
-        animation: poweredFade 2s ease-in-out forwards;
+        animation: poweredFade 1s ease-in-out forwards; /* Ends at 1.0s */
+        z-index: 10;
       }
 
       @keyframes poweredFade {
         0% {
           opacity: 0;
-          transform: translateY(30px);
+          transform: translateY(20px);
         }
         50% {
           opacity: 1;
@@ -63,83 +151,200 @@
         }
         100% {
           opacity: 0;
-          transform: translateY(-30px);
+          transform: translateY(-20px);
         }
       }
 
-      .section997-intro-logo {
-        width: clamp(300px, 80vw, 800px);
-        height: 150px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        filter: drop-shadow(0 0 25px rgba(139, 92, 246, 0.7));
+      /* --- ROTATING LOGO SECTION --- */
+      .section997-logo-container {
+        position: relative;
+        width: 600px;
+        height: 100px;
         margin-top: 20px;
+        perspective: 1000px;
+        z-index: 10;
       }
 
-      .section997-letter {
-        font-size: clamp(60px, 12vw, 100px);
-        fill: url(#gradient);
-        stroke: #ffffff;
-        stroke-width: 2;
+      .section997-word {
+        position: absolute;
+        width: 100%;
+        text-align: center;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 100px;
+        font-weight: 400;
+        line-height: 100px;
+
+        /* UPDATED: Changed gradient to Electric Cyan to White for high contrast */
+        background: linear-gradient(to right, #00ffff, #ffffff);
+
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        /* Retained deep purple/blue text shadow for glowing effect */
+        text-shadow: 0 0 10px rgba(139, 92, 246, 0.6),
+          0 0 20px rgba(0, 0, 255, 0.4);
         opacity: 0;
-        transform: translateY(80px);
-        transition: transform 0.3s ease, fill 0.3s ease;
+        transform: rotateX(90deg) scale(0.9); /* Start rotated and slightly zoomed out */
+        transform-origin: center center;
+        will-change: transform, opacity;
       }
 
-      .section997-letter:hover {
-        fill: url(#gradient-hover);
-        transform: translateY(-10px);
-      }
-
-      .section997-letter:nth-child(1) {
-        animation: rise 1.8s ease-in-out 1.5s forwards;
-      }
-      .section997-letter:nth-child(2) {
-        animation: rise 1.8s ease-in-out 1.7s forwards;
-      }
-      .section997-letter:nth-child(3) {
-        animation: rise 1.8s ease-in-out 1.9s forwards;
-      }
-      .section997-letter:nth-child(4) {
-        animation: rise 1.8s ease-in-out 2.1s forwards;
-      }
-      .section997-letter:nth-child(5) {
-        animation: rise 1.8s ease-in-out 2.3s forwards;
-      }
-      .section997-letter:nth-child(6) {
-        animation: rise 1.8s ease-in-out 2.5s forwards;
-      }
-
-      @keyframes rise {
+      /* Base rotation keyframes for one word cycle */
+      @keyframes wordRotate {
         0% {
-          transform: translateY(80px);
           opacity: 0;
+          transform: rotateX(90deg) scale(0.9);
+        }
+        10% {
+          opacity: 1;
+          transform: rotateX(0deg) scale(1);
+        } /* Fully visible */
+        90% {
+          opacity: 1;
+          transform: rotateX(0deg) scale(1);
+        } /* Hold */
+        100% {
+          opacity: 0;
+          transform: rotateX(-90deg) scale(0.9);
+        } /* Flip out */
+      }
+
+      /* STRIKE Reveal (Final Word) - Emphasize the vertical movement */
+      @keyframes strikeReveal {
+        0% {
+          opacity: 0;
+          transform: translateY(100px) scale(0.9);
+          filter: brightness(0.5);
         }
         50% {
-          transform: translateY(-15px);
           opacity: 1;
+          transform: translateY(-10px) scale(1.05);
+          filter: brightness(1.2);
+        } /* Overshoot + Extra Brightness */
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+          filter: brightness(1);
+        }
+      }
+
+      /* Word cycling animation timing */
+      .section997-word:nth-child(1) {
+        animation: wordRotate 0.6s ease-in-out 1s forwards;
+      } /* CODE (1.0s -> 1.6s) */
+      .section997-word:nth-child(2) {
+        animation: wordRotate 0.6s ease-in-out 1.5s forwards;
+      } /* POWER (1.5s -> 2.1s) */
+      .section997-word:nth-child(3) {
+        animation: wordRotate 0.6s ease-in-out 2s forwards;
+      } /* LAUNCH (2.0s -> 2.6s) */
+      .section997-word:nth-child(4) {
+        animation: strikeReveal 0.8s ease-out 2.5s forwards;
+      } /* STRIKE (2.5s -> 3.3s) */
+      /* --- END ROTATING LOGO SECTION --- */
+
+      /* Thunder/Lightning SVG styling and animation */
+      .section997-thunder {
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 5;
+        opacity: 0;
+        /* Tighter synchronization: Lightning charge starts after final word lands */
+        animation: lightningCharge 0.5s ease-out 2.8s forwards,
+          /* Starts 2.8s, ends 3.3s */ lightningFlash 0.2s steps(1, end) 3.5s 2
+            alternate forwards; /* Flashes 3.5s */
+      }
+
+      /* Lightning Charge build-up animation */
+      @keyframes lightningCharge {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(0.5);
+          filter: drop-shadow(0 0 5px #ffffff);
         }
         100% {
-          transform: translateY(0);
-          opacity: 1;
+          opacity: 0.8;
+          transform: translate(-50%, -50%) scale(1);
+          filter: drop-shadow(0 0 15px #ffffff);
         }
       }
 
+      /* Lightning final flash keyframes - High local intensity */
+      @keyframes lightningFlash {
+        0% {
+          opacity: 0.9;
+          filter: drop-shadow(0 0 50px #ffffff) drop-shadow(0 0 60px #00ffff);
+        }
+        100% {
+          opacity: 1;
+          /* Super intense glow for the climax */
+          filter: drop-shadow(0 0 200px #ffffff) drop-shadow(0 0 250px #0000ff)
+            brightness(2.5);
+        }
+      }
+
+      /* Loading text and container styles */
       .section997-loading {
-        font-size: clamp(1.5rem, 4vw, 2rem);
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2rem;
         color: #ffffff;
-        text-shadow: 0 0 15px rgba(139, 92, 246, 0.8);
+        text-shadow: 0 0 10px rgba(139, 92, 246, 0.6);
         margin-top: 20px;
         opacity: 0;
-        animation: loadingFade 2.5s ease-in-out 1.5s forwards;
+        animation: loadingFade 0.5s ease-in-out 1s forwards;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        z-index: 10;
       }
 
-      .section997-loading::after {
-        content: "1%";
-        animation: loadPercent 2.5s linear 1.5s forwards;
+      /* Loading bar container */
+      .section997-progress-container {
+        width: 300px;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+        overflow: hidden;
+        box-shadow: 0 0 5px rgba(139, 92, 246, 0.3);
+        transform: translateY(10px);
+        opacity: 0;
+        animation: loadingBarFade 0.3s ease-out 1.3s forwards;
       }
 
+      @keyframes loadingBarFade {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Loading bar fill element */
+      .section997-progress-bar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(to right, #8b5cf6, #0000ff);
+        box-shadow: 0 0 8px rgba(139, 92, 246, 0.8);
+        /* Match fill duration to the overall sequence time (2.2s starts at 1.3s -> ends at 3.5s) */
+        animation: progressFill 2.2s linear 1.3s forwards;
+      }
+
+      /* CSS animation for the progress bar width */
+      @keyframes progressFill {
+        0% {
+          width: 0%;
+        }
+        100% {
+          width: 100%;
+        }
+      }
+
+      /* Loading text fade in */
       @keyframes loadingFade {
         0% {
           opacity: 0;
@@ -149,125 +354,11 @@
         }
       }
 
-      @keyframes loadPercent {
-        0% {
-          content: "1%";
-        }
-        20% {
-          content: "20%";
-        }
-        40% {
-          content: "40%";
-        }
-        60% {
-          content: "60%";
-        }
-        80% {
-          content: "80%";
-        }
-        100% {
-          content: "100%";
-        }
-      }
-
-      .section997-particles {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        z-index: 1;
-      }
-
-      .section997-particle {
-        position: absolute;
-        background: rgba(139, 92, 246, 0.5);
-        border-radius: 50%;
-        width: 6px;
-        height: 6px;
-        animation: float 10s infinite ease-in-out;
-        will-change: transform, opacity;
-      }
-
-      .section997-particle:nth-child(odd) {
-        width: 8px;
-        height: 8px;
-        background: rgba(139, 92, 246, 0.7);
-      }
-
-      .section997-particle:nth-child(1) {
-        left: 10%;
-        animation-delay: 0s;
-      }
-      .section997-particle:nth-child(2) {
-        left: 20%;
-        animation-delay: 0.6s;
-      }
-      .section997-particle:nth-child(3) {
-        left: 30%;
-        animation-delay: 1.2s;
-      }
-      .section997-particle:nth-child(4) {
-        left: 40%;
-        animation-delay: 1.8s;
-      }
-      .section997-particle:nth-child(5) {
-        left: 50%;
-        animation-delay: 2.4s;
-      }
-      .section997-particle:nth-child(6) {
-        left: 60%;
-        animation-delay: 3s;
-      }
-      .section997-particle:nth-child(7) {
-        left: 70%;
-        animation-delay: 3.6s;
-      }
-      .section997-particle:nth-child(8) {
-        left: 80%;
-        animation-delay: 4.2s;
-      }
-      .section997-particle:nth-child(9) {
-        left: 90%;
-        animation-delay: 4.8s;
-      }
-
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0);
-          opacity: 0.6;
-        }
-        50% {
-          transform: translateY(-120vh);
-          opacity: 0.3;
-        }
-      }
-
-      .section997-glow {
-        position: absolute;
-        top: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 100%;
-        height: 100vh;
-        background: radial-gradient(
-          circle at top center,
-          rgba(255, 255, 255, 0.3) 5%,
-          rgba(139, 92, 246, 0.4) 10%,
-          rgba(91, 33, 182, 0.5) 20%,
-          rgba(0, 0, 255, 0.3) 40%,
-          transparent 60%
-        );
-        pointer-events: none;
-        z-index: 0;
-        filter: blur(120px);
-      }
-
+      /* Main content section */
       .section997-main-content {
         opacity: 0;
-        transition: opacity 1.5s ease-in-out;
+        /* Fade in starts at 3.5s (when finalFadeOut is at 87.5%) */
+        animation: fadeIn 0.5s ease-in-out 3.5s forwards;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -276,135 +367,77 @@
         background: #000;
       }
 
-      .section997-main-content.visible {
-        opacity: 1;
+      /* Main content fade in and scale (Premium Transition) */
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.98);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
       }
 
+      /* Hello text styling */
       .section997-hello {
-        font-size: clamp(6rem, 15vw, 14rem);
-        background: linear-gradient(to right, #8b5cf6, #3b82f6);
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 12rem;
+        font-weight: 400;
+        background: linear-gradient(to right, #8b5cf6, #0000ff);
         background-clip: text;
         color: transparent;
         text-align: center;
         letter-spacing: 0.05em;
-        text-shadow: 0 0 25px rgba(139, 92, 246, 0.8);
-        transition: transform 0.3s ease, text-shadow 0.3s ease;
-        cursor: pointer;
-      }
-
-      .section997-hello:hover {
-        transform: scale(1.05);
-        text-shadow: 0 0 40px rgba(139, 92, 246, 1);
-      }
-
-      @media (max-width: 768px) {
-        .section997-intro-logo {
-          height: 100px;
-          width: clamp(200px, 70vw, 600px);
-        }
-        .section997-letter {
-          font-size: clamp(40px, 10vw, 70px);
-        }
-        .section997-hello {
-          font-size: clamp(4rem, 12vw, 8rem);
-        }
-      }
-
-      @media (max-width: 480px) {
-        .section997-powered {
-          font-size: clamp(1rem, 3vw, 1.5rem);
-        }
-        .section997-loading {
-          font-size: clamp(1rem, 3vw, 1.5rem);
-        }
-        .section997-particle {
-          width: 4px;
-          height: 4px;
-        }
-        .section997-particle:nth-child(odd) {
-          width: 6px;
-          height: 6px;
-        }
-        .section997-intro-logo {
-          width: clamp(150px, 60vw, 400px);
-        }
+        text-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
       }
     </style>
   </head>
   <body>
+    <!-- Intro splash screen -->
     <div class="section997-intro" id="intro">
+      <!-- REINTRODUCED: THE PULSING GLOW BACKGROUND ELEMENT -->
       <div class="section997-glow"></div>
+
       <div class="section997-powered">Powered by Coder Army</div>
-      <svg class="section997-intro-logo" viewBox="0 0 800 150">
-        <defs>
-          <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" style="stop-color: #8b5cf6; stop-opacity: 1" />
-            <stop offset="100%" style="stop-color: #3b82f6; stop-opacity: 1" />
-          </linearGradient>
-          <linearGradient id="gradient-hover" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" style="stop-color: #a78bfa; stop-opacity: 1" />
-            <stop offset="100%" style="stop-color: #60a5fa; stop-opacity: 1" />
-          </linearGradient>
-        </defs>
-        <text x="30" y="100" class="section997-letter">S</text>
-        <text x="150" y="100" class="section997-letter">T</text>
-        <text x="270" y="100" class="section997-letter">R</text>
-        <text x="390" y="100" class="section997-letter">I</text>
-        <text x="510" y="100" class="section997-letter">K</text>
-        <text x="630" y="100" class="section997-letter">E</text>
+
+      <!-- Thunder/Lightning SVG Animation -->
+      <svg class="section997-thunder" viewBox="0 0 100 100">
+        <path
+          d="M 40 0 L 40 35 L 20 35 L 60 100 L 60 65 L 80 65 Z"
+          fill="rgba(255, 255, 255, 0.5)"
+          stroke="#040295"
+          stroke-width="5"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
       </svg>
-      <div class="section997-loading">Loading</div>
-      <div class="section997-particles">
-        <div class="section997-particle"></div>
-        <div class="section997-particle"></div>
-        <div class="section997-particle"></div>
-        <div class="section997-particle"></div>
-        <div class="section997-particle"></div>
-        <div class="section997-particle"></div>
-        <div class="section997-particle"></div>
-        <div class="section997-particle"></div>
-        <div class="section997-particle"></div>
+
+      <!-- Rotating Words Logo Container -->
+      <div class="section997-logo-container">
+        <span class="section997-word">CODE</span>
+        <span class="section997-word">POWER</span>
+        <span class="section997-word">LAUNCH</span>
+        <!-- The final word lands with a distinct vertical rise -->
+        <span
+          class="section997-word"
+          style="animation: strikeReveal 0.8s ease-out 2.5s forwards"
+          >STRIKE</span
+        >
+      </div>
+
+      <!-- Loading text and progress bar container -->
+      <div class="section997-loading">
+        <span>Loading</span>
+        <div class="section997-progress-container">
+          <div class="section997-progress-bar"></div>
+        </div>
       </div>
     </div>
 
+    <!-- Main page content (hidden until intro animation finishes) -->
     <div class="section997-main-content" id="main-content">
-      <h1 class="section997-hello" id="hello-text">Hello</h1>
+      <h1 class="section997-hello">HELLO</h1>
     </div>
-
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const intro = document.getElementById("intro");
-        const mainContent = document.getElementById("main-content");
-        const helloText = document.getElementById("hello-text");
-
-        // Hide intro after animations
-        setTimeout(() => {
-          intro.classList.add("hidden");
-          mainContent.classList.add("visible");
-        }, 4500);
-
-        // Add click interaction for hello text
-        helloText.addEventListener("click", () => {
-          helloText.style.transform = "scale(1.1)";
-          setTimeout(() => {
-            helloText.style.transform = "scale(1)";
-          }, 200);
-        });
-
-        // Optimize particle animations
-        const particles = document.querySelectorAll(".section997-particle");
-        particles.forEach((particle, index) => {
-          particle.style.top = `${Math.random() * 100}vh`;
-          particle.style.animationDuration = `${8 + Math.random() * 4}s`;
-        });
-
-        // Ensure SVG letters are visible
-        const letters = document.querySelectorAll(".section997-letter");
-        letters.forEach((letter, index) => {
-          letter.style.visibility = "visible";
-          letter.style.opacity = "0"; // Controlled by animation
-        });
-      });
-    </script>
   </body>
 </html>
