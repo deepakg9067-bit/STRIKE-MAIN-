@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STRIKE AI Assistant Chat (CSS Only)</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <section
+      id="section234"
+      style="
+        background: #080818;
+        color: #f0f0f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 0;
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        box-sizing: border-box;
+      "
+    >
+      <style>
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          font-family: "Poppins", sans-serif;
+        }
+
+        .floating-btn {
+          position: fixed;
+          bottom: 30px;
+          right: 30px;
+          width: 60px;
+          height: 60px;
+          border-radius: 50%;
+          background: #8b5cf6;
+          color: white;
+          border: 4px solid #a78bfa;
+          cursor: pointer;
+          z-index: 100;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          transition: all 0.3s ease-in-out;
+        }
+
+        .floating-btn:hover {
+          transform: scale(1.1);
+        }
+
+        .floating-btn svg {
+          width: 30px;
+          height: 30px;
+          fill: currentColor;
+          transition: transform 0.3s ease;
+        }
+
+        .chat-app {
+          width: 100%;
+          max-width: 420px;
+          height: 80vh;
+          min-height: 500px;
+          background: #14142a;
+          border-radius: 20px;
+
+          backdrop-filter: blur(10px);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+
+          display: flex;
+          flex-direction: column;
+          position: fixed;
+          bottom: 100px;
+          right: 30px;
+          z-index: 99;
+          overflow: hidden;
+
+          opacity: 0;
+          transform: translateY(20px) scale(0.95);
+          pointer-events: none;
+          transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+        }
+
+        #chat-state:checked ~ .chat-app {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+          pointer-events: auto;
+        }
+
+        #chat-state:checked ~ .floating-btn svg {
+          transform: rotate(135deg);
+        }
+
+        .chat-header {
+          padding: 18px 20px;
+          text-align: center;
+          background: rgba(0, 0, 0, 0.8);
+          border-bottom: 3px solid #a78bfa;
+        }
+
+        .chat-header h2 {
+          font-family: "Bebas Neue", sans-serif;
+          font-size: 1.8rem;
+          letter-spacing: 2px;
+          color: #a78bfa;
+        }
+
+        .chat-header span {
+          font-size: 0.8rem;
+          color: #f0f0f5;
+          font-weight: 600;
+          display: block;
+        }
+
+        .chat-messages {
+          flex-grow: 1;
+          padding: 20px;
+          overflow-y: auto;
+          display: flex;
+          flex-direction: column;
+          gap: 15px;
+          scrollbar-width: thin;
+          scrollbar-color: #8b5cf6 #14142a;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+          width: 8px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+          background-color: #8b5cf6;
+          border-radius: 10px;
+        }
+
+        .message-bubble {
+          max-width: 85%;
+          padding: 12px 18px;
+          border-radius: 12px;
+          line-height: 1.5;
+          font-size: 0.95rem;
+          word-wrap: break-word;
+          font-weight: 400;
+          color: #f0f0f5;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .ai-message {
+          align-self: flex-start;
+          background: #1f0b35;
+          border-top-left-radius: 4px;
+        }
+
+        .user-message {
+          align-self: flex-end;
+          background: #121033;
+          border-top-right-radius: 4px;
+        }
+
+        .ai-message strong {
+          color: #a78bfa;
+          font-weight: 700;
+        }
+
+        .chat-input {
+          padding: 15px 20px;
+          border-top: 1px solid #8b5cf6;
+          display: flex;
+          gap: 10px;
+          background: rgba(0, 0, 0, 0.7);
+        }
+
+        .chat-input input {
+          flex-grow: 1;
+          padding: 12px 18px;
+          border-radius: 8px;
+          border: none;
+          background: #0d0d1e;
+          color: #f0f0f5;
+          font-size: 1rem;
+          transition: all 0.2s;
+
+          border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .chat-input input:focus {
+          outline: none;
+          background: #000000;
+          border: 2px solid #a78bfa;
+        }
+
+        .chat-input button {
+          background: #8b5cf6;
+          color: white;
+          border: none;
+          padding: 12px 18px;
+          border-radius: 8px;
+          cursor: pointer;
+          font-weight: 700;
+          transition: background 0.3s ease;
+          text-transform: uppercase;
+        }
+
+        .chat-input button:hover {
+          background: #a78bfa;
+          transform: translateY(-1px);
+        }
+      </style>
+
+      <input type="checkbox" id="chat-state" hidden />
+
+      <label
+        for="chat-state"
+        id="chat-toggle-btn"
+        class="floating-btn"
+        aria-label="Open AI Chat"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path
+            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-4.41 3.59-8 8-8s8 3.59 8 8c0 4.08-3.05 7.44-7 7.93V17l-3 3 3 3v-2.07zM12 15c-1.66 0-3-1.34-3-3V8h2v4c0 .55.45 1 1 1s1-.45 1-1V8h2v4c0 1.66-1.34 3-3 3z"
+          />
+        </svg>
+      </label>
+
+      <div class="chat-app" id="chat-app">
+        <div class="chat-header">
+          <h2>STRIKE AI ASSISTANT</h2>
+          <span>Online | Gemini Powered</span>
+        </div>
+
+        <div class="chat-messages">
+          <div class="message-bubble ai-message">
+            Hello! I am your personal **Gemini-powered AI assistant** for the
+            STRIKE course. How can I help clarify a DSA concept, explain a
+            Generative AI library, or assist with your code today?
+          </div>
+
+          <div class="message-bubble user-message">
+            Can you explain the difference between a Hash Map and a Trie?
+          </div>
+
+          <div class="message-bubble ai-message">
+            That's a core question! Here is a breakdown:
+            <br /><br />
+            **Hash Map (Dictionary/Table):** Stores key-value pairs using a
+            **hash function** for near $O(1)$ lookup speed. Great for general
+            data storage and quick existence checks.
+            <br /><br />
+            **Trie (Prefix Tree):** A tree structure optimized for **retrieving
+            keys based on prefixes**. Each node represents a common prefix.
+            Excellent for auto-complete and dictionary search, offering $O(L)$
+            complexity (where $L$ is key length), regardless of the total data
+            size.
+          </div>
+
+          <div class="message-bubble user-message">
+            Got it. When should I use a Trie in a coding interview?
+          </div>
+
+          <div class="message-bubble ai-message">
+            You should primarily use a Trie when the problem involves **prefix
+            matching**, finding the longest common prefix, or searching for keys
+            within a large dictionary where search speed is critical. Think
+            **auto-complete** or **spell-checkers**.
+          </div>
+
+          <div class="message-bubble ai-message">
+            Need a practical example? Ask me to generate a Trie implementation
+            snippet!
+          </div>
+        </div>
+
+        <div class="chat-input">
+          <input type="text" placeholder="Type your question here..." />
+          <button>Send</button>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
