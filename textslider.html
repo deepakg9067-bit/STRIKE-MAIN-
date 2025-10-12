@@ -156,37 +156,26 @@
         animation-play-state: paused;
       }
 
-      /* Logo Item Container */
+      /* Logo Item Container - Increased Size */
       .logo-item {
         display: flex;
         flex-shrink: 0;
         align-items: center;
         justify-content: center;
-        width: 12rem; /* 192px */
-        height: 3rem; /* 48px */
+        width: 16rem; /* Increased from 12rem */
+        height: 6rem; /* Increased from 3rem */
       }
 
-      /* Logo Text Styles */
-      .logo-text {
-        font-weight: 700;
-        color: #4f4f4f; /* Dark gray for logo text */
-        transition: color 0.3s ease, opacity 0.3s ease;
-        opacity: 0.8;
+      /* Logo Image Styles */
+      .logo-image {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain; /* Ensure the image scales correctly */
+        opacity: 0.6; /* Subtle initial look */
+        transition: opacity 0.3s ease;
       }
-      .logo-item:hover .logo-text {
-        color: #1f2937; /* Very dark gray on hover */
-        opacity: 1;
-      }
-
-      /* Specific Font Sizes for Logos */
-      .text-2xl {
-        font-size: 1.5rem;
-      }
-      .text-3xl {
-        font-size: 1.875rem;
-      }
-      .text-4xl {
-        font-size: 2.25rem;
+      .logo-item:hover .logo-image {
+        opacity: 1; /* Full visibility on hover */
       }
     </style>
   </head>
@@ -217,137 +206,141 @@
         <p class="marquee-title">WHERE STRIKE ALUMNI THRIVE</p>
 
         <div id="marquee-container" class="marquee-container">
-          <!-- Content for Marquee Row 1 (Scrolls Left) - DUPLICATED CONTENT -->
+          <!-- Content for Marquee Row 1 (Scrolls Left) - DUPLICATED CONTENT (9 Logos x 2) -->
           <div id="marquee-content-1" class="marquee-row marquee-content-1">
             <!-- Set 1 -->
-            <div class="logo-item">
-              <span class="logo-text text-2xl">Deloitte.</span>
+            <div class="logo-item" title="Deloitte">
+              <img src="del1.png" alt="Deloitte Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-3xl">amazon</span>
+            <div class="logo-item" title="Amazon">
+              <img src="amazonlogo.png" alt="Amazon Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-4xl">Disney</span>
+            <div class="logo-item" title="Disney">
+              <img src="disneylogo.png" alt="Disney Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-3xl">Microsoft</span>
+            <div class="logo-item" title="Microsoft">
+              <img
+                src="microsoftlogo.png"
+                alt="Microsoft Logo"
+                class="logo-image"
+              />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-2xl">accenture</span>
+            <div class="logo-item" title="TCS">
+              <img src="tcs345.png" alt="TCS Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-3xl">EY</span>
+            <div class="logo-item" title="EY">
+              <img src="ey34.png" alt="EY Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-2xl">TOYOTA</span>
+            <div class="logo-item" title="Google">
+              <img src="googlelogo.png" alt="Google Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-2xl">CISCO</span>
+            <div class="logo-item" title="Cisco">
+              <img src="cis.png" alt="Cisco Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-3xl">AIRBUS</span>
+            <div class="logo-item" title="OLA">
+              <img src="olalogo.png" alt="OLA Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-2xl">Booking.com</span>
-            </div>
+
             <!-- Set 2 (Duplicate for seamless loop) -->
-            <div class="logo-item">
-              <span class="logo-text text-2xl">Deloitte.</span>
+            <div class="logo-item" title="Deloitte">
+              <img src="del1.png" alt="Deloitte Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-3xl">amazon</span>
+            <div class="logo-item" title="Amazon">
+              <img src="amazonlogo.png" alt="Amazon Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-4xl">Disney</span>
+            <div class="logo-item" title="Disney">
+              <img src="disneylogo.png" alt="Disney Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-3xl">Microsoft</span>
+            <div class="logo-item" title="Microsoft">
+              <img
+                src="mic123.png"
+                alt="Microsoft Logo"
+                class="logo-image"
+              />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-2xl">accenture</span>
+            <div class="logo-item" title="TCS">
+              <img src="tcs345.png" alt="TCS Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-3xl">EY</span>
+            <div class="logo-item" title="EY">
+              <img src="ey.png" alt="EY Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-2xl">TOYOTA</span>
+            <div class="logo-item" title="Google">
+              <img src="googlelogo.png" alt="Google Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-2xl">CISCO</span>
+            <div class="logo-item" title="Cisco">
+              <img src="cis.png" alt="Cisco Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-3xl">AIRBUS</span>
-            </div>
-            <div class="logo-item">
-              <span class="logo-text text-2xl">Booking.com</span>
+            <div class="logo-item" title="OLA">
+              <img src="olalogo.png" alt="OLA Logo" class="logo-image" />
             </div>
           </div>
 
-          <!-- Content for Marquee Row 2 (Scrolls Right) - DUPLICATED CONTENT -->
+          <!-- Content for Marquee Row 2 (Scrolls Right) - DUPLICATED CONTENT (9 Logos x 2) -->
           <div id="marquee-content-2" class="marquee-row marquee-content-2">
-            <!-- Set 1 (Offset list) -->
-            <div class="logo-item">
-              <span class="logo-text text-2xl">CISCO</span>
+            <!-- Set 1 (Offset list for visual variety) -->
+            <div class="logo-item" title="Deloitte">
+              <img src="deloite.png" alt="Deloitte Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-3xl">AIRBUS</span>
+            <div class="logo-item" title="Amazon">
+              <img src="amazonlogo.png" alt="Amazon Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-2xl">Booking.com</span>
+            <div class="logo-item" title="Disney">
+              <img src="disneylogo.png" alt="Disney Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-2xl">Deloitte.</span>
+            <div class="logo-item" title="Microsoft">
+              <img
+                src="mic123.png"
+                alt="Microsoft Logo"
+                class="logo-image"
+              />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-3xl">amazon</span>
+            <div class="logo-item" title="TCS">
+              <img src="tcs345.png" alt="TCS Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-4xl">Disney</span>
+            <div class="logo-item" title="EY">
+              <img src="ey34.png" alt="EY Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-3xl">Microsoft</span>
+            <div class="logo-item" title="Google">
+              <img src="googlelogo.png" alt="Google Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-2xl">accenture</span>
+            <div class="logo-item" title="Cisco">
+              <img src="cis.png" alt="Cisco Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-3xl">EY</span>
+            <div class="logo-item" title="OLA">
+              <img src="olalogo.png" alt="OLA Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-2xl">
-                <img src="deloite.jpeg" alt="" />
-              </span>
-            </div>
+
             <!-- Set 2 (Duplicate for seamless loop) -->
-            <div class="logo-item">
-              <span class="logo-text text-2xl">CISCO</span>
+            <div class="logo-item" title="Deloitte">
+              <img src="del1.png" alt="Deloitte Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-3xl">AIRBUS</span>
+            <div class="logo-item" title="Amazon">
+              <img src="amazonlogo.png" alt="Amazon Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-2xl">Booking.com</span>
+            <div class="logo-item" title="Disney">
+              <img src="disneylogo.png" alt="Disney Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-2xl">Deloitte.</span>
+            <div class="logo-item" title="Microsoft">
+              <img
+                src="microsoftlogo.png"
+                alt="Microsoft Logo"
+                class="logo-image"
+              />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-3xl">amazon</span>
+            <div class="logo-item" title="TCS">
+              <img src="tcs345.png" alt="TCS Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-4xl">Disney</span>
+            <div class="logo-item" title="EY">
+              <img src="ey34.png" alt="EY Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-3xl">Microsoft</span>
+            <div class="logo-item" title="Google">
+              <img src="googlelogo.png" alt="Google Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-2xl">accenture</span>
+            <div class="logo-item" title="Cisco">
+              <img src="cis.png" alt="Cisco Logo" class="logo-image" />
             </div>
-            <div class="logo-item">
-              <span class="logo-text text-3xl">EY</span>
-            </div>
-            <div class="logo-item">
-              <span class="logo-text text-2xl">TOYOTA</span>
+            <div class="logo-item" title="OLA">
+              <img src="olalogo.png" alt="OLA Logo" class="logo-image" />
             </div>
           </div>
         </div>
