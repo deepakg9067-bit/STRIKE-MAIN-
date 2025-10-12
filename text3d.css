@@ -12,7 +12,7 @@ body {
   height: 100%;
 }
 
-body {
+.sectionfoot {
   font-family: "Bebas Neue", sans-serif;
   display: flex;
   justify-content: center;
@@ -22,8 +22,7 @@ body {
   overflow: hidden;
 }
 
-.container {
-  /* background: red; */
+.sectionfoot-container {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -31,7 +30,7 @@ body {
   height: 100%;
 }
 
-.container .box {
+.sectionfoot-container .sectionfoot-box {
   transform-style: preserve-3d;
   animation: animate 25s linear infinite;
 }
@@ -45,9 +44,8 @@ body {
   }
 }
 
-.container .box span {
+.sectionfoot-container .sectionfoot-box span {
   position: absolute;
-  /* color: greenyellow; */
   font-size: 5.3em;
   white-space: nowrap;
   text-transform: uppercase;
@@ -59,51 +57,48 @@ body {
     translateZ(200px);
   letter-spacing: 6px;
   line-height: 0.76em;
-  /* -webkit-text-stroke: 1px #ffffff; */
-  color: #8b5cf6;
   color: orangered;
-  
 }
 
-.container .box span i:nth-child(1) {
+.sectionfoot-container .sectionfoot-box span i:nth-child(1) {
   font-style: initial;
   color: #8b5cf6;
   -webkit-text-stroke: 1px white;
 }
 
-.container .box span b:nth-child(4) {
+.sectionfoot-container .sectionfoot-box span b:nth-child(4) {
   font-style: initial;
   color: #e02424;
   -webkit-text-stroke: 1px white;
 }
 
-.container .box span b:nth-child(3) {
+.sectionfoot-container .sectionfoot-box span b:nth-child(3) {
   font-stretch: initial;
   color: #f8c900;
   -webkit-text-stroke: 1px white;
 }
 
-.container .box span b:nth-child(2) {
+.sectionfoot-container .sectionfoot-box span b:nth-child(2) {
   color: greenyellow;
   -webkit-text-stroke: 1px white;
 }
 
 /* Responsive adjustments for smaller screens */
 @media screen and (max-width: 768px) {
-  .container .box span {
-    font-size: 2.5em; /* Smaller font size for tablets and smaller devices */
-    letter-spacing: 4px; /* Slightly reduced letter spacing */
+  .sectionfoot-container .sectionfoot-box span {
+    font-size: 2.5em;
+    letter-spacing: 4px;
     transform: translate(-50%, -50%) rotateX(calc(var(--i) * 22.5deg))
-      translateZ(150px); /* Reduced 3D depth */
+      translateZ(150px);
   }
 }
 
 @media screen and (max-width: 480px) {
-  .container .box span {
-    font-size: 1.5em; /* Even smaller font size for mobile devices */
-    letter-spacing: 2px; /* Further reduced letter spacing */
+  .sectionfoot-container .sectionfoot-box span {
+    font-size: 1.5em;
+    letter-spacing: 2px;
     transform: translate(-50%, -50%) rotateX(calc(var(--i) * 22.5deg))
-      translateZ(100px); /* Further reduced 3D depth */
-    padding: 0 5px; /* Reduced padding */
+      translateZ(100px);
+    padding: 0 5px;
   }
 }
