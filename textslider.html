@@ -97,14 +97,42 @@
         line-height: 1.625;
       }
 
-      /* Marquee Section Title */
+      /* Marquee Section Title - Styled as a Button (New Style Applied) */
       .marquee-title {
-        font-size: 0.75rem;
-        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+
+        /* Background, Color, and Font */
+        background-color: #4f46e5; /* Accent blue background */
+        color: #ffffff; /* White text */
+        font-weight: 700; /* Bold font */
+        font-size: 0.875rem;
         text-transform: uppercase;
-        color: #9ca3af; /* Dark gray */
         letter-spacing: 0.05em;
+        text-decoration: none;
+
+        /* Padding and Shape */
+        padding: 0.75rem 1rem 0.75rem 1.5rem; /* Specific padding from request */
+        border-radius: 0.75rem;
+
+        /* 3D Border and Shadow */
+        border: none; /* Removed old border, using border-bottom for 3D effect */
+        border-bottom: 4px solid #3730a3; /* Darker blue bottom border */
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+        /* Positioning and Transition */
         margin-bottom: 2.5rem;
+        cursor: pointer;
+        transition: all 150ms ease-in-out;
+      }
+      .marquee-title:hover {
+        background-color: #4338ca; /* Darker blue on hover */
+      }
+      .marquee-title:active {
+        background-color: #3730a3; /* Even darker blue on click */
+        transform: translateY(1px); /* Push down 1px */
+        border-bottom-width: 2px; /* Reduce bottom border for "pressed" look */
       }
 
       /* --- Marquee Fading Mask Container --- */
@@ -112,7 +140,7 @@
         /* This container sets the bounds for the scroll and applies the fade effect */
         width: 100%;
         overflow: hidden; /* Hides the content that extends beyond the fade points */
-        margin: 5rem 0 0 0;
+        margin: 3rem 0 0 0; /* REDUCED top margin from 5rem to 3rem */
 
         /* Apply the gradient mask for the fade effect */
         -webkit-mask-image: linear-gradient(
@@ -164,7 +192,7 @@
       .marquee-container {
         display: flex;
         flex-direction: column;
-        gap: 1.5rem; /* Increased gap */
+        gap: 0.5rem; /* REDUCED vertical gap from 1.5rem to 0.5rem */
         /* Removed margin-top, now handled by .marquee-mask */
       }
       .marquee-row {
@@ -173,6 +201,7 @@
         gap: 5rem; /* Increased spacing between logos from 4rem */
         padding-top: 1rem;
         padding-bottom: 1rem;
+        /* background: red; */
         white-space: nowrap; /* Prevent wrapping */
       }
 
@@ -188,14 +217,15 @@
         flex-shrink: 0;
         align-items: center;
         justify-content: center;
-        width: 18rem; /* Increased slightly again from 16rem */
+        width: 28rem; /* Increased slightly again from 16rem */
         height: 7rem; /* Increased slightly again from 6rem */
+        /* background: red; */
       }
 
       /* Logo Image Styles */
       .logo-image {
-        max-width: 100%;
-        max-height: 100%;
+        max-width: 300%;
+        max-height: 200%;
         object-fit: contain; /* Ensure the image scales correctly */
         opacity: 0.6; /* Subtle initial look */
         transition: opacity 0.3s ease;
@@ -228,7 +258,7 @@
 
       <!-- Marquee Section -->
       <div>
-        <!-- Marquee Title -->
+        <!-- Marquee Title - Now styled as a button -->
         <p class="marquee-title">WHERE STRIKE ALUMNI THRIVE</p>
 
         <!-- Marquee Mask Container for Fading Edges -->
