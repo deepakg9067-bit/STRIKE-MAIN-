@@ -3,532 +3,408 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Infinite Logo Marquee</title>
+    <title>Enhanced Hello Page</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
       rel="stylesheet"
     />
     <style>
-      body {
+      * {
         margin: 0;
         padding: 0;
+        box-sizing: border-box;
       }
 
-      .section997 {
-        width: 100%;
-        min-height: 100vh;
-        background-color: #e5e5e5;
-        display: flex;
-        justify-content: center;
-        align-items: flex-start;
-        padding: 4rem 0;
-        font-family: "Inter", sans-serif;
-        color: #1f2937;
+      body {
+        font-family: "Bebas Neue", sans-serif;
+        background: #000;
+        color: #fff;
         overflow-x: hidden;
+        min-height: 100vh;
       }
 
-      .section997-container {
+      .section997-intro {
+        position: fixed;
+        top: 0;
+        left: 0;
         width: 100%;
-        max-width: 1400px;
-        margin-left: auto;
-        margin-right: auto;
-        text-align: center;
-        padding-left: 1.5rem;
-        padding-right: 1.5rem;
-      }
-
-      .section997-header-section {
-        margin-bottom: 4rem;
-        padding-top: 3rem;
-      }
-
-      .section997-badge-subtitle {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: fit-content;
-        margin-left: auto;
-        margin-right: auto;
-        padding: 0.375rem 1rem;
-        border-radius: 9999px;
-        border: 2px solid #4f46e5;
-        font-size: 1rem;
-        font-weight: 700;
-        color: #4f46e5;
-        margin-bottom: 1rem;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-      }
-      .section997-badge-icon {
-        margin-right: 0.25rem;
-        font-size: 1rem;
-      }
-
-      .section997-title-main {
-        font-family: "Poppins", sans-serif;
-        font-weight: 800;
-        font-size: 3.75rem;
-        line-height: 1.1;
-        color: #1f2937;
-        margin: 1rem 0 1rem 0;
-      }
-      .section997-title-highlight {
-        color: #4f46e5;
-      }
-
-      @media (min-width: 640px) {
-        .section997-title-main {
-          font-size: 4.5rem;
-        }
-      }
-
-      .section997-description-text {
-        font-size: 1.125rem;
-        color: #4b5563;
-        max-width: 700px;
-        margin-left: auto;
-        margin-right: auto;
-        padding-left: 1rem;
-        padding-right: 1rem;
-        line-height: 1.625;
-      }
-
-      .section997-marquee-title {
-        display: inline-flex;
-        align-items: center;
-        background-color: #4f46e5;
-        color: #ffffff;
-        font-weight: 700;
-        font-size: 0.875rem;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        text-decoration: none;
-        padding: 0.75rem 1rem 0.75rem 1.5rem;
-        border-radius: 0.75rem;
-        border: none;
-        border-bottom: 4px solid #3730a3;
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
-          0 4px 6px -2px rgba(0, 0, 0, 0.05);
-        margin-bottom: 2.5rem;
-        cursor: pointer;
-        transition: all 150ms ease-in-out;
-      }
-      .section997-marquee-title:hover {
-        background-color: #4338ca;
-      }
-      .section997-marquee-title:active {
-        background-color: #3730a3;
-        transform: translateY(1px);
-        border-bottom-width: 2px;
-      }
-
-      .section997-start-button {
-        display: inline-flex;
-        align-items: center;
-        background-color: #4f46e5;
-        color: white;
-        font-weight: 700;
-        padding: 0.75rem 1rem 0.75rem 1.5rem;
-        border-radius: 0.75rem;
-        border-bottom: 4px solid #3730a3;
-        transition: all 150ms ease-in-out;
-        cursor: pointer;
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
-          0 4px 6px -2px rgba(0, 0, 0, 0.05);
-        text-decoration: none;
-      }
-      .section997-start-button:hover {
-        background-color: #4338ca;
-      }
-      .section997-start-button:active {
-        background-color: #3730a3;
-        transform: translateY(1px);
-        border-bottom-width: 2px;
-      }
-      .section997-start-button svg {
-        height: 1.25rem;
-        width: 1.25rem;
-        margin-left: 0.5rem;
-        fill: currentColor;
-      }
-
-      .section997-marquee-mask {
-        width: 100%;
-        overflow: hidden;
-        margin: 3rem 0 0 0;
-        -webkit-mask-image: linear-gradient(
-          to right,
-          transparent,
-          black 10%,
-          black 90%,
-          transparent
-        );
-        mask-image: linear-gradient(
-          to right,
-          transparent,
-          black 10%,
-          black 90%,
-          transparent
-        );
-      }
-
-      @keyframes scroll-left {
-        0% {
-          transform: translateX(0);
-        }
-        100% {
-          transform: translateX(-50%);
-        }
-      }
-      .section997-marquee-content-1 {
-        animation: scroll-left 40s linear infinite;
-      }
-
-      @keyframes scroll-right {
-        0% {
-          transform: translateX(-50%);
-        }
-        100% {
-          transform: translateX(0);
-        }
-      }
-      .section997-marquee-content-2 {
-        animation: scroll-right 50s linear infinite;
-      }
-
-      .section997-marquee-container {
+        height: 100vh;
+        background: #080818;
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 1;
+        transition: opacity 1s ease-in-out;
       }
-      .section997-marquee-row {
+
+      .section997-intro.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .section997-powered {
+        font-size: clamp(1.5rem, 4vw, 2.5rem);
+        color: #ffffff;
+        text-shadow: 0 0 15px rgba(139, 92, 246, 0.8);
+        opacity: 0;
+        animation: poweredFade 2s ease-in-out forwards;
+      }
+
+      @keyframes poweredFade {
+        0% {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+      }
+
+      .section997-intro-logo {
+        width: clamp(300px, 80vw, 800px);
+        height: 150px;
         display: flex;
-        width: fit-content;
-        gap: 5rem;
-        padding-top: 1rem;
-        padding-bottom: 1rem;
-        white-space: nowrap;
+        justify-content: center;
+        align-items: center;
+        filter: drop-shadow(0 0 25px rgba(139, 92, 246, 0.7));
+        margin-top: 20px;
+      }
+
+      .section997-letter {
+        font-size: clamp(60px, 12vw, 100px);
+        fill: url(#gradient);
+        stroke: #ffffff;
+        stroke-width: 2;
+        opacity: 0;
+        transform: translateY(80px);
+        transition: transform 0.3s ease, fill 0.3s ease;
+      }
+
+      .section997-letter:hover {
+        fill: url(#gradient-hover);
+        transform: translateY(-10px);
+      }
+
+      .section997-letter:nth-child(1) {
+        animation: rise 1.8s ease-in-out 1.5s forwards;
+      }
+      .section997-letter:nth-child(2) {
+        animation: rise 1.8s ease-in-out 1.7s forwards;
+      }
+      .section997-letter:nth-child(3) {
+        animation: rise 1.8s ease-in-out 1.9s forwards;
+      }
+      .section997-letter:nth-child(4) {
+        animation: rise 1.8s ease-in-out 2.1s forwards;
+      }
+      .section997-letter:nth-child(5) {
+        animation: rise 1.8s ease-in-out 2.3s forwards;
+      }
+      .section997-letter:nth-child(6) {
+        animation: rise 1.8s ease-in-out 2.5s forwards;
+      }
+
+      @keyframes rise {
+        0% {
+          transform: translateY(80px);
+          opacity: 0;
+        }
+        50% {
+          transform: translateY(-15px);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .section997-loading {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        color: #ffffff;
+        text-shadow: 0 0 15px rgba(139, 92, 246, 0.8);
+        margin-top: 20px;
+        opacity: 0;
+        animation: loadingFade 2.5s ease-in-out 1.5s forwards;
+      }
+
+      .section997-loading::after {
+        content: "1%";
+        animation: loadPercent 2.5s linear 1.5s forwards;
+      }
+
+      @keyframes loadingFade {
+        0% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      @keyframes loadPercent {
+        0% {
+          content: "1%";
+        }
+        20% {
+          content: "20%";
+        }
+        40% {
+          content: "40%";
+        }
+        60% {
+          content: "60%";
+        }
+        80% {
+          content: "80%";
+        }
+        100% {
+          content: "100%";
+        }
+      }
+
+      .section997-particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .section997-particle {
+        position: absolute;
+        background: rgba(139, 92, 246, 0.5);
+        border-radius: 50%;
+        width: 6px;
+        height: 6px;
+        animation: float 10s infinite ease-in-out;
+        will-change: transform, opacity;
+      }
+
+      .section997-particle:nth-child(odd) {
+        width: 8px;
+        height: 8px;
+        background: rgba(139, 92, 246, 0.7);
+      }
+
+      .section997-particle:nth-child(1) {
+        left: 10%;
+        animation-delay: 0s;
+      }
+      .section997-particle:nth-child(2) {
+        left: 20%;
+        animation-delay: 0.6s;
+      }
+      .section997-particle:nth-child(3) {
+        left: 30%;
+        animation-delay: 1.2s;
+      }
+      .section997-particle:nth-child(4) {
+        left: 40%;
+        animation-delay: 1.8s;
+      }
+      .section997-particle:nth-child(5) {
+        left: 50%;
+        animation-delay: 2.4s;
+      }
+      .section997-particle:nth-child(6) {
+        left: 60%;
+        animation-delay: 3s;
+      }
+      .section997-particle:nth-child(7) {
+        left: 70%;
+        animation-delay: 3.6s;
+      }
+      .section997-particle:nth-child(8) {
+        left: 80%;
+        animation-delay: 4.2s;
+      }
+      .section997-particle:nth-child(9) {
+        left: 90%;
+        animation-delay: 4.8s;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+          opacity: 0.6;
+        }
+        50% {
+          transform: translateY(-120vh);
+          opacity: 0.3;
+        }
+      }
+
+      .section997-glow {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        height: 100vh;
+        background: radial-gradient(
+          circle at top center,
+          rgba(255, 255, 255, 0.3) 5%,
+          rgba(139, 92, 246, 0.4) 10%,
+          rgba(91, 33, 182, 0.5) 20%,
+          rgba(0, 0, 255, 0.3) 40%,
+          transparent 60%
+        );
+        pointer-events: none;
+        z-index: 0;
+        filter: blur(120px);
+      }
+
+      .section997-main-content {
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        width: 100%;
+        background: #000;
+      }
+
+      .section997-main-content.visible {
+        opacity: 1;
+      }
+
+      .section997-hello {
+        font-size: clamp(6rem, 15vw, 14rem);
+        background: linear-gradient(to right, #8b5cf6, #3b82f6);
+        background-clip: text;
+        color: transparent;
+        text-align: center;
+        letter-spacing: 0.05em;
+        text-shadow: 0 0 25px rgba(139, 92, 246, 0.8);
+        transition: transform 0.3s ease, text-shadow 0.3s ease;
         cursor: pointer;
       }
 
-      .section997-marquee-mask:hover .section997-marquee-content-1,
-      .section997-marquee-mask:hover .section997-marquee-content-2 {
-        animation-play-state: paused;
+      .section997-hello:hover {
+        transform: scale(1.05);
+        text-shadow: 0 0 40px rgba(139, 92, 246, 1);
       }
 
-      .section997-logo-item {
-        display: flex;
-        flex-shrink: 0;
-        align-items: center;
-        justify-content: center;
-        width: 28rem;
-        height: 7rem;
+      @media (max-width: 768px) {
+        .section997-intro-logo {
+          height: 100px;
+          width: clamp(200px, 70vw, 600px);
+        }
+        .section997-letter {
+          font-size: clamp(40px, 10vw, 70px);
+        }
+        .section997-hello {
+          font-size: clamp(4rem, 12vw, 8rem);
+        }
       }
 
-      .section997-logo-image {
-        max-width: 300%;
-        max-height: 200%;
-        object-fit: contain;
-        opacity: 0.6;
-        transition: opacity 0.3s ease;
-      }
-      .section997-logo-item:hover .section997-logo-image {
-        opacity: 1;
+      @media (max-width: 480px) {
+        .section997-powered {
+          font-size: clamp(1rem, 3vw, 1.5rem);
+        }
+        .section997-loading {
+          font-size: clamp(1rem, 3vw, 1.5rem);
+        }
+        .section997-particle {
+          width: 4px;
+          height: 4px;
+        }
+        .section997-particle:nth-child(odd) {
+          width: 6px;
+          height: 6px;
+        }
+        .section997-intro-logo {
+          width: clamp(150px, 60vw, 400px);
+        }
       }
     </style>
   </head>
   <body>
-    <div class="section997">
-      <div class="section997-container">
-        <div class="section997-header-section">
-          <p class="section997-badge-subtitle">
-            <span class="section997-badge-icon">⚡</span> PROVEN PATHWAYS
-          </p>
-          <h1 class="section997-title-main">
-            Launch Your Career with Strike's
-            <span class="section997-title-highlight">Top Placements</span>
-          </h1>
-          <p class="section997-description-text">
-            Strike connects ambitious students with life-changing opportunities.
-            Review the top companies where our alumni are currently making an
-            impact, validating our commitment to world-class career preparation.
-          </p>
-        </div>
-
-        <div>
-          <p class="section997-marquee-title">WHERE STRIKE ALUMNI THRIVE</p>
-
-          <div class="section997-marquee-mask">
-            <div id="marquee-container" class="section997-marquee-container">
-              <div
-                id="marquee-content-1"
-                class="section997-marquee-row section997-marquee-content-1"
-              >
-                <div class="section997-logo-item" title="Deloitte">
-                  <img
-                    src="del1.png"
-                    alt="Deloitte Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Amazon">
-                  <img
-                    src="amazonlogo.png"
-                    alt="Amazon Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Disney">
-                  <img
-                    src="disneylogo.png"
-                    alt="Disney Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Microsoft">
-                  <img
-                    src="microsoftlogo.png"
-                    alt="Microsoft Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="TCS">
-                  <img
-                    src="tcs345.png"
-                    alt="TCS Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="EY">
-                  <img
-                    src="ey34.png"
-                    alt="EY Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Google">
-                  <img
-                    src="googlelogo.png"
-                    alt="Google Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Cisco">
-                  <img
-                    src="cis.png"
-                    alt="Cisco Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="OLA">
-                  <img
-                    src="olalogo.png"
-                    alt="OLA Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-
-                <div class="section997-logo-item" title="Deloitte">
-                  <img
-                    src="del1.png"
-                    alt="Deloitte Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Amazon">
-                  <img
-                    src="amazonlogo.png"
-                    alt="Amazon Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Disney">
-                  <img
-                    src="disneylogo.png"
-                    alt="Disney Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Microsoft">
-                  <img
-                    src="mic123.png"
-                    alt="Microsoft Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="TCS">
-                  <img
-                    src="tcs345.png"
-                    alt="TCS Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="EY">
-                  <img
-                    src="ey.png"
-                    alt="EY Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Google">
-                  <img
-                    src="googlelogo.png"
-                    alt="Google Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Cisco">
-                  <img
-                    src="cis.png"
-                    alt="Cisco Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="OLA">
-                  <img
-                    src="olalogo.png"
-                    alt="OLA Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-              </div>
-
-              <div
-                id="marquee-content-2"
-                class="section997-marquee-row section997-marquee-content-2"
-              >
-                <div class="section997-logo-item" title="Deloitte">
-                  <img
-                    src="deloite.png"
-                    alt="Deloitte Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Amazon">
-                  <img
-                    src="amazonlogo.png"
-                    alt="Amazon Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Disney">
-                  <img
-                    src="disneylogo.png"
-                    alt="Disney Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Microsoft">
-                  <img
-                    src="mic123.png"
-                    alt="Microsoft Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="TCS">
-                  <img
-                    src="tcs345.png"
-                    alt="TCS Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="EY">
-                  <img
-                    src="ey34.png"
-                    alt="EY Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Google">
-                  <img
-                    src="googlelogo.png"
-                    alt="Google Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Cisco">
-                  <img
-                    src="cis.png"
-                    alt="Cisco Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="OLA">
-                  <img
-                    src="olalogo.png"
-                    alt="OLA Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-
-                <div class="section997-logo-item" title="Deloitte">
-                  <img
-                    src="del1.png"
-                    alt="Deloitte Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Amazon">
-                  <img
-                    src="amazonlogo.png"
-                    alt="Amazon Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Disney">
-                  <img
-                    src="disneylogo.png"
-                    alt="Disney Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Microsoft">
-                  <img
-                    src="microsoftlogo.png"
-                    alt="Microsoft Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="TCS">
-                  <img
-                    src="tcs345.png"
-                    alt="TCS Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="EY">
-                  <img
-                    src="ey34.png"
-                    alt="EY Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Google">
-                  <img
-                    src="googlelogo.png"
-                    alt="Google Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="Cisco">
-                  <img
-                    src="cis.png"
-                    alt="Cisco Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-                <div class="section997-logo-item" title="OLA">
-                  <img
-                    src="olalogo.png"
-                    alt="OLA Logo"
-                    class="section997-logo-image"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+    <div class="section997-intro" id="intro">
+      <div class="section997-glow"></div>
+      <div class="section997-powered">Powered by Coder Army</div>
+      <svg class="section997-intro-logo" viewBox="0 0 800 150">
+        <defs>
+          <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color: #8b5cf6; stop-opacity: 1" />
+            <stop offset="100%" style="stop-color: #3b82f6; stop-opacity: 1" />
+          </linearGradient>
+          <linearGradient id="gradient-hover" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color: #a78bfa; stop-opacity: 1" />
+            <stop offset="100%" style="stop-color: #60a5fa; stop-opacity: 1" />
+          </linearGradient>
+        </defs>
+        <text x="30" y="100" class="section997-letter">S</text>
+        <text x="150" y="100" class="section997-letter">T</text>
+        <text x="270" y="100" class="section997-letter">R</text>
+        <text x="390" y="100" class="section997-letter">I</text>
+        <text x="510" y="100" class="section997-letter">K</text>
+        <text x="630" y="100" class="section997-letter">E</text>
+      </svg>
+      <div class="section997-loading">Loading</div>
+      <div class="section997-particles">
+        <div class="section997-particle"></div>
+        <div class="section997-particle"></div>
+        <div class="section997-particle"></div>
+        <div class="section997-particle"></div>
+        <div class="section997-particle"></div>
+        <div class="section997-particle"></div>
+        <div class="section997-particle"></div>
+        <div class="section997-particle"></div>
+        <div class="section997-particle"></div>
       </div>
     </div>
+
+    <div class="section997-main-content" id="main-content">
+      <h1 class="section997-hello" id="hello-text">Hello</h1>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const intro = document.getElementById("intro");
+        const mainContent = document.getElementById("main-content");
+        const helloText = document.getElementById("hello-text");
+
+        // Hide intro after animations
+        setTimeout(() => {
+          intro.classList.add("hidden");
+          mainContent.classList.add("visible");
+        }, 4500);
+
+        // Add click interaction for hello text
+        helloText.addEventListener("click", () => {
+          helloText.style.transform = "scale(1.1)";
+          setTimeout(() => {
+            helloText.style.transform = "scale(1)";
+          }, 200);
+        });
+
+        // Optimize particle animations
+        const particles = document.querySelectorAll(".section997-particle");
+        particles.forEach((particle, index) => {
+          particle.style.top = `${Math.random() * 100}vh`;
+          particle.style.animationDuration = `${8 + Math.random() * 4}s`;
+        });
+
+        // Ensure SVG letters are visible
+        const letters = document.querySelectorAll(".section997-letter");
+        letters.forEach((letter, index) => {
+          letter.style.visibility = "visible";
+          letter.style.opacity = "0"; // Controlled by animation
+        });
+      });
+    </script>
   </body>
 </html>

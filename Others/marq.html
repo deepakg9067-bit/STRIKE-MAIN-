@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slanted Tape Marquee</title>
+    <!-- Load Poppins Font for Titles (as specified in the theme) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* CSS reset */
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Inter", sans-serif;
+        color: #1f2937;
+        /* Crucial: Hide horizontal overflow caused by rotation/positioning */
+        overflow-x: hidden;
+      }
+
+      /* Outer Wrapper: SECTION 997 - Sets the background and minimal content alignment */
+      .section997 {
+        width: 100%;
+        min-height: 100vh;
+        background-color: #e5e5e5; /* Light grey background */
+        display: flex;
+        justify-content: center;
+        align-items: center; /* Center vertically for full impact */
+        padding: 0; /* No vertical padding needed on this minimal page */
+      }
+
+      /* --- Marquee Tape Styles --- */
+
+      /* General Marquee Container Styles */
+      .section997-marquee-container {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+
+        /* Positioning for full screen coverage after rotation/slanted effect */
+        margin-left: -50vw;
+        width: 200vw; /* Double the width */
+        position: relative;
+        pointer-events: none; /* Ignore pointer events so main content remains clickable */
+      }
+
+      /* Marquee Row Base Styles */
+      .section997-marquee-row {
+        display: flex;
+        width: fit-content;
+        padding: 0;
+        margin: 0.25rem 0; /* Small vertical spacing between tape layers */
+        white-space: nowrap; /* Prevent wrapping */
+        pointer-events: auto; /* Allow hover on the row itself if needed */
+      }
+
+      /* Marquee Text Item */
+      .section997-marquee-text {
+        font-family: "Poppins", sans-serif;
+        font-weight: 800;
+        font-size: 4rem; /* Large text size */
+        line-height: 1;
+        text-transform: uppercase;
+        padding: 1.5rem 3rem; /* Padding inside the tape */
+        flex-shrink: 0;
+      }
+
+      /* Row 1 Specific Styling (Yellow, Slants Down-Right) */
+      .section997-row-1 {
+        background-color: #ffea00; /* Bright Yellow */
+        transform: rotate(4deg);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Row 2 Specific Styling (Pink, Slants Up-Right) */
+      .section997-row-2 {
+        background-color: #e5397c; /* Bright Pink */
+        transform: rotate(-3deg);
+        color: #ffffff; /* White text for pink background */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Row 1: Scrolls Left */
+      @keyframes scroll-left {
+        0% {
+          transform: translateX(0) rotate(4deg);
+        }
+        100% {
+          transform: translateX(-50%) rotate(4deg);
+        }
+      }
+      .section997-row-1.marquee-content-1 {
+        animation: scroll-left 40s linear infinite;
+      }
+
+      /* Row 2: Scrolls Right */
+      @keyframes scroll-right {
+        0% {
+          transform: translateX(-50%) rotate(-3deg);
+        }
+        100% {
+          transform: translateX(0) rotate(-3deg);
+        }
+      }
+      .section997-row-2.marquee-content-2 {
+        animation: scroll-right 50s linear infinite;
+      }
+
+      /* Pause animation on hover */
+      .section997-marquee-container:hover .marquee-content-1,
+      .section997-marquee-container:hover .marquee-content-2 {
+        animation-play-state: paused;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- SECTION 997 CONTAINER (Wrapper) -->
+    <div class="section997">
+      <!-- Marquee Container -->
+      <div id="marquee-container" class="section997-marquee-container">
+        <!-- Content for Marquee Row 1 (Scrolls Left) -->
+        <div
+          id="marquee-content-1"
+          class="section997-marquee-row section997-row-1 marquee-content-1"
+        >
+          <!-- Repeated Content for seamless loop -->
+          <span class="section997-marquee-text"
+            >⚡ SUCCESSFUL CAREERS START HERE ⚡</span
+          >
+          <span class="section997-marquee-text"
+            >SUCCESSFUL CAREERS START HERE →
+          </span>
+          <span class="section997-marquee-text"
+            >⚡ SUCCESSFUL CAREERS START HERE ⚡</span
+          >
+          <span class="section997-marquee-text"
+            >SUCCESSFUL CAREERS START HERE →
+          </span>
+          <span class="section997-marquee-text"
+            >⚡ SUCCESSFUL CAREERS START HERE ⚡</span
+          >
+          <span class="section997-marquee-text"
+            >SUCCESSFUL CAREERS START HERE →
+          </span>
+        </div>
+
+        <!-- Content for Marquee Row 2 (Scrolls Right) -->
+        <div
+          id="marquee-content-2"
+          class="section997-marquee-row section997-row-2 marquee-content-2"
+        >
+          <!-- Repeated Content for seamless loop -->
+          <span class="section997-marquee-text"
+            >← GET PLACED NOW 🎯 LEARN MORE</span
+          >
+          <span class="section997-marquee-text"
+            >← GET PLACED NOW 🎯 LEARN MORE</span
+          >
+          <span class="section997-marquee-text"
+            >← GET PLACED NOW 🎯 LEARN MORE</span
+          >
+          <span class="section997-marquee-text"
+            >← GET PLACED NOW 🎯 LEARN MORE</span
+          >
+          <span class="section997-marquee-text"
+            >← GET PLACED NOW 🎯 LEARN MORE</span
+          >
+          <span class="section997-marquee-text"
+            >← GET PLACED NOW 🎯 LEARN MORE</span
+          >
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

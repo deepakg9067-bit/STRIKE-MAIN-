@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hello Page</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Bebas Neue", sans-serif;
+        background: #000;
+        color: #fff;
+        overflow-x: hidden;
+      }
+
+      .section997-intro {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: #080818;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 1;
+        animation: fadeOut 1s ease-in-out 4.5s forwards;
+      }
+
+      .section997-intro.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .section997-powered {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2rem;
+        font-weight: 400;
+        color: #ffffff;
+        text-shadow: 0 0 10px rgba(139, 92, 246, 0.6);
+        opacity: 0;
+        animation: poweredFade 1.5s ease-in-out forwards;
+      }
+
+      @keyframes poweredFade {
+        0% {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+      }
+
+      .section997-intro-logo {
+        width: 600px;
+        height: 150px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.6));
+        margin-top: 20px;
+      }
+
+      .section997-letter {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 100px;
+        font-weight: 400;
+        fill: url(#gradient);
+        stroke: #ffffff;
+        stroke-width: 1;
+        opacity: 0;
+        transform: translateY(100px);
+      }
+
+      .section997-letter:nth-child(1) {
+        animation: rise 2s ease-in-out 1.5s forwards;
+      }
+      .section997-letter:nth-child(2) {
+        animation: rise 2s ease-in-out 1.7s forwards;
+      }
+      .section997-letter:nth-child(3) {
+        animation: rise 2s ease-in-out 1.9s forwards;
+      }
+      .section997-letter:nth-child(4) {
+        animation: rise 2s ease-in-out 2.1s forwards;
+      }
+      .section997-letter:nth-child(5) {
+        animation: rise 2s ease-in-out 2.3s forwards;
+      }
+      .section997-letter:nth-child(6) {
+        animation: rise 2s ease-in-out 2.5s forwards;
+      }
+
+      @keyframes rise {
+        0% {
+          transform: translateY(100px);
+          opacity: 0;
+        }
+        50% {
+          transform: translateY(-20px);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .section997-loading {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2rem;
+        color: #ffffff;
+        text-shadow: 0 0 10px rgba(139, 92, 246, 0.6);
+        margin-top: 20px;
+        opacity: 0;
+        animation: loadingFade 2s ease-in-out 1.5s forwards;
+      }
+
+      .section997-loading::after {
+        content: "1%";
+        animation: loadPercent 2s linear 1.5s forwards;
+      }
+
+      @keyframes loadingFade {
+        0% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      @keyframes loadPercent {
+        0% {
+          content: "1%";
+        }
+        10% {
+          content: "10%";
+        }
+        20% {
+          content: "20%";
+        }
+        30% {
+          content: "30%";
+        }
+        40% {
+          content: "40%";
+        }
+        50% {
+          content: "50%";
+        }
+        60% {
+          content: "60%";
+        }
+        70% {
+          content: "70%";
+        }
+        80% {
+          content: "80%";
+        }
+        90% {
+          content: "90%";
+        }
+        100% {
+          content: "100%";
+        }
+      }
+
+      @keyframes fadeOut {
+        to {
+          opacity: 0;
+          pointer-events: none;
+        }
+      }
+
+      .section997-particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .section997-particle {
+        position: absolute;
+        background: rgba(139, 92, 246, 0.4);
+        border-radius: 50%;
+        width: 6px;
+        height: 6px;
+        animation: float 8s infinite ease-in-out;
+      }
+
+      .section997-particle:nth-child(1) {
+        left: 10%;
+        animation-delay: 0s;
+      }
+      .section997-particle:nth-child(2) {
+        left: 20%;
+        animation-delay: 0.5s;
+      }
+      .section997-particle:nth-child(3) {
+        left: 30%;
+        animation-delay: 1s;
+      }
+      .section997-particle:nth-child(4) {
+        left: 40%;
+        animation-delay: 1.5s;
+      }
+      .section997-particle:nth-child(5) {
+        left: 50%;
+        animation-delay: 2s;
+      }
+      .section997-particle:nth-child(6) {
+        left: 60%;
+        animation-delay: 2.5s;
+      }
+      .section997-particle:nth-child(7) {
+        left: 70%;
+        animation-delay: 3s;
+      }
+      .section997-particle:nth-child(8) {
+        left: 80%;
+        animation-delay: 3.5s;
+      }
+      .section997-particle:nth-child(9) {
+        left: 90%;
+        animation-delay: 4s;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+          opacity: 0.5;
+        }
+        50% {
+          transform: translateY(-100vh);
+          opacity: 0.2;
+        }
+      }
+
+      .section997-glow {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        height: 100vh;
+        background: radial-gradient(
+          circle at top center,
+          #ffffff 10%,
+          rgba(255, 255, 255, 0.5) 3%,
+          rgba(139, 92, 246, 0.2) 6%,
+          #8b5cf6 15%,
+          rgba(139, 92, 246, 0.6) 20%,
+          #5b21b6 20%,
+          #0000ff 35%,
+          rgba(0, 0, 255, 0.5) 60%,
+          #000000 65%
+        );
+        pointer-events: none;
+        z-index: 0;
+        filter: blur(100px);
+      }
+
+      .section997-main-content {
+        opacity: 0;
+        animation: fadeIn 1s ease-in-out 4.5s forwards;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        width: 100%;
+        background: #000;
+      }
+
+      .section997-main-content.visible {
+        opacity: 1;
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+
+      .section997-hello {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 12rem;
+        font-weight: 400;
+        background: linear-gradient(to right, #8b5cf6, #0000ff);
+        background-clip: text;
+        color: transparent;
+        text-align: center;
+        letter-spacing: 0.05em;
+        text-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="section997-intro" id="intro">
+      <div class="section997-glow"></div>
+      <div class="section997-powered">Powered by Coder Army</div>
+      <svg class="section997-intro-logo" viewBox="0 0 600 150">
+        <defs>
+          <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color: #8b5cf6; stop-opacity: 1" />
+            <stop offset="100%" style="stop-color: #0000ff; stop-opacity: 1" />
+          </linearGradient>
+        </defs>
+        <text x="50" y="100" class="section997-letter">S</text>
+        <text x="150" y="100" class="section997-letter">T</text>
+        <text x="250" y="100" class="section997-letter">R</text>
+        <text x="350" y="100" class="section997-letter">I</text>
+        <text x="400" y="100" class="section997-letter">K</text>
+        <text x="500" y="100" class="section997-letter">E</text>
+      </svg>
+      <div class="section997-loading">Loading</div>
+      <div class="section997-particles">
+        <div class="section997-particle"></div>
+        <div class="section997-particle"></div>
+        <div class="section997-particle"></div>
+        <div class="section997-particle"></div>
+        <div class="section997-particle"></div>
+        <div class="section997-particle"></div>
+        <div class="section997-particle"></div>
+        <div class="section997-particle"></div>
+        <div class="section997-particle"></div>
+      </div>
+    </div>
+
+    <div class="section997-main-content" id="main-content">
+      <h1 class="section997-hello">Hello</h1>
+    </div>
+  </body>
+</html>
