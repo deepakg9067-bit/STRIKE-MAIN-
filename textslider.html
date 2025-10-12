@@ -21,6 +21,8 @@
         display: flex;
         justify-content: center;
         align-items: flex-start;
+        /* FIX: Hide horizontal overflow to remove scrollbar */
+        overflow-x: hidden;
       }
 
       /* Main Container */
@@ -105,6 +107,31 @@
         margin-bottom: 2.5rem;
       }
 
+      /* --- Marquee Fading Mask Container --- */
+      .marquee-mask {
+        /* This container sets the bounds for the scroll and applies the fade effect */
+        width: 100%;
+        overflow: hidden; /* Hides the content that extends beyond the fade points */
+        margin: 5rem 0 0 0;
+
+        /* Apply the gradient mask for the fade effect */
+        -webkit-mask-image: linear-gradient(
+          to right,
+          transparent,
+          /* Left Edge: Fade to Transparent */ black 10%,
+          /* Start of visible area (10% in) */ black 90%,
+          /* End of visible area (10% from end) */ transparent
+            /* Right Edge: Fade to Transparent */
+        );
+        mask-image: linear-gradient(
+          to right,
+          transparent,
+          black 10%,
+          black 90%,
+          transparent
+        );
+      }
+
       /* Marquee Animation CSS */
 
       /* Row 1: Scrolls Left */
@@ -133,26 +160,25 @@
         animation: scroll-right 50s linear infinite;
       }
 
-      /* General Marquee Container Styles */
+      /* General Marquee Container Styles (now sits inside .marquee-mask) */
       .marquee-container {
-        overflow: hidden;
         display: flex;
         flex-direction: column;
-        gap: 1rem;
-        margin-top: 5rem;
+        gap: 1.5rem; /* Increased gap */
+        /* Removed margin-top, now handled by .marquee-mask */
       }
       .marquee-row {
         display: flex;
         width: fit-content;
-        gap: 4rem; /* Spacing between logos */
+        gap: 5rem; /* Increased spacing between logos from 4rem */
         padding-top: 1rem;
         padding-bottom: 1rem;
         white-space: nowrap; /* Prevent wrapping */
       }
 
       /* Pause animation on hover */
-      .marquee-container:hover .marquee-content-1,
-      .marquee-container:hover .marquee-content-2 {
+      .marquee-mask:hover .marquee-content-1,
+      .marquee-mask:hover .marquee-content-2 {
         animation-play-state: paused;
       }
 
@@ -162,8 +188,8 @@
         flex-shrink: 0;
         align-items: center;
         justify-content: center;
-        width: 16rem; /* Increased from 12rem */
-        height: 6rem; /* Increased from 3rem */
+        width: 18rem; /* Increased slightly again from 16rem */
+        height: 7rem; /* Increased slightly again from 6rem */
       }
 
       /* Logo Image Styles */
@@ -205,142 +231,185 @@
         <!-- Marquee Title -->
         <p class="marquee-title">WHERE STRIKE ALUMNI THRIVE</p>
 
-        <div id="marquee-container" class="marquee-container">
-          <!-- Content for Marquee Row 1 (Scrolls Left) - DUPLICATED CONTENT (9 Logos x 2) -->
-          <div id="marquee-content-1" class="marquee-row marquee-content-1">
-            <!-- Set 1 -->
-            <div class="logo-item" title="Deloitte">
-              <img src="del1.png" alt="Deloitte Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Amazon">
-              <img src="amazonlogo.png" alt="Amazon Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Disney">
-              <img src="disneylogo.png" alt="Disney Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Microsoft">
-              <img
-                src="microsoftlogo.png"
-                alt="Microsoft Logo"
-                class="logo-image"
-              />
-            </div>
-            <div class="logo-item" title="TCS">
-              <img src="tcs345.png" alt="TCS Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="EY">
-              <img src="ey34.png" alt="EY Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Google">
-              <img src="googlelogo.png" alt="Google Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Cisco">
-              <img src="cis.png" alt="Cisco Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="OLA">
-              <img src="olalogo.png" alt="OLA Logo" class="logo-image" />
+        <!-- Marquee Mask Container for Fading Edges -->
+        <div class="marquee-mask">
+          <div id="marquee-container" class="marquee-container">
+            <!-- Content for Marquee Row 1 (Scrolls Left) - DUPLICATED CONTENT (9 Logos x 2) -->
+            <div id="marquee-content-1" class="marquee-row marquee-content-1">
+              <!-- Set 1 -->
+              <div class="logo-item" title="Deloitte">
+                <img src="del1.png" alt="Deloitte Logo" class="logo-image" />
+              </div>
+              <div class="logo-item" title="Amazon">
+                <img
+                  src="amazonlogo.png"
+                  alt="Amazon Logo"
+                  class="logo-image"
+                />
+              </div>
+              <div class="logo-item" title="Disney">
+                <img
+                  src="disneylogo.png"
+                  alt="Disney Logo"
+                  class="logo-image"
+                />
+              </div>
+              <div class="logo-item" title="Microsoft">
+                <img
+                  src="microsoftlogo.png"
+                  alt="Microsoft Logo"
+                  class="logo-image"
+                />
+              </div>
+              <div class="logo-item" title="TCS">
+                <img src="tcs345.png" alt="TCS Logo" class="logo-image" />
+              </div>
+              <div class="logo-item" title="EY">
+                <img src="ey34.png" alt="EY Logo" class="logo-image" />
+              </div>
+              <div class="logo-item" title="Google">
+                <img
+                  src="googlelogo.png"
+                  alt="Google Logo"
+                  class="logo-image"
+                />
+              </div>
+              <div class="logo-item" title="Cisco">
+                <img src="cis.png" alt="Cisco Logo" class="logo-image" />
+              </div>
+              <div class="logo-item" title="OLA">
+                <img src="olalogo.png" alt="OLA Logo" class="logo-image" />
+              </div>
+
+              <!-- Set 2 (Duplicate for seamless loop) -->
+              <div class="logo-item" title="Deloitte">
+                <img src="del1.png" alt="Deloitte Logo" class="logo-image" />
+              </div>
+              <div class="logo-item" title="Amazon">
+                <img
+                  src="amazonlogo.png"
+                  alt="Amazon Logo"
+                  class="logo-image"
+                />
+              </div>
+              <div class="logo-item" title="Disney">
+                <img
+                  src="disneylogo.png"
+                  alt="Disney Logo"
+                  class="logo-image"
+                />
+              </div>
+              <div class="logo-item" title="Microsoft">
+                <img src="mic123.png" alt="Microsoft Logo" class="logo-image" />
+              </div>
+              <div class="logo-item" title="TCS">
+                <img src="tcs345.png" alt="TCS Logo" class="logo-image" />
+              </div>
+              <div class="logo-item" title="EY">
+                <img src="ey.png" alt="EY Logo" class="logo-image" />
+              </div>
+              <div class="logo-item" title="Google">
+                <img
+                  src="googlelogo.png"
+                  alt="Google Logo"
+                  class="logo-image"
+                />
+              </div>
+              <div class="logo-item" title="Cisco">
+                <img src="cis.png" alt="Cisco Logo" class="logo-image" />
+              </div>
+              <div class="logo-item" title="OLA">
+                <img src="olalogo.png" alt="OLA Logo" class="logo-image" />
+              </div>
             </div>
 
-            <!-- Set 2 (Duplicate for seamless loop) -->
-            <div class="logo-item" title="Deloitte">
-              <img src="del1.png" alt="Deloitte Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Amazon">
-              <img src="amazonlogo.png" alt="Amazon Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Disney">
-              <img src="disneylogo.png" alt="Disney Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Microsoft">
-              <img
-                src="mic123.png"
-                alt="Microsoft Logo"
-                class="logo-image"
-              />
-            </div>
-            <div class="logo-item" title="TCS">
-              <img src="tcs345.png" alt="TCS Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="EY">
-              <img src="ey.png" alt="EY Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Google">
-              <img src="googlelogo.png" alt="Google Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Cisco">
-              <img src="cis.png" alt="Cisco Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="OLA">
-              <img src="olalogo.png" alt="OLA Logo" class="logo-image" />
-            </div>
-          </div>
+            <!-- Content for Marquee Row 2 (Scrolls Right) - DUPLICATED CONTENT (9 Logos x 2) -->
+            <div id="marquee-content-2" class="marquee-row marquee-content-2">
+              <!-- Set 1 (Offset list for visual variety) -->
+              <div class="logo-item" title="Deloitte">
+                <img src="deloite.png" alt="Deloitte Logo" class="logo-image" />
+              </div>
+              <div class="logo-item" title="Amazon">
+                <img
+                  src="amazonlogo.png"
+                  alt="Amazon Logo"
+                  class="logo-image"
+                />
+              </div>
+              <div class="logo-item" title="Disney">
+                <img
+                  src="disneylogo.png"
+                  alt="Disney Logo"
+                  class="logo-image"
+                />
+              </div>
+              <div class="logo-item" title="Microsoft">
+                <img src="mic123.png" alt="Microsoft Logo" class="logo-image" />
+              </div>
+              <div class="logo-item" title="TCS">
+                <img src="tcs345.png" alt="TCS Logo" class="logo-image" />
+              </div>
+              <div class="logo-item" title="EY">
+                <img src="ey34.png" alt="EY Logo" class="logo-image" />
+              </div>
+              <div class="logo-item" title="Google">
+                <img
+                  src="googlelogo.png"
+                  alt="Google Logo"
+                  class="logo-image"
+                />
+              </div>
+              <div class="logo-item" title="Cisco">
+                <img src="cis.png" alt="Cisco Logo" class="logo-image" />
+              </div>
+              <div class="logo-item" title="OLA">
+                <img src="olalogo.png" alt="OLA Logo" class="logo-image" />
+              </div>
 
-          <!-- Content for Marquee Row 2 (Scrolls Right) - DUPLICATED CONTENT (9 Logos x 2) -->
-          <div id="marquee-content-2" class="marquee-row marquee-content-2">
-            <!-- Set 1 (Offset list for visual variety) -->
-            <div class="logo-item" title="Deloitte">
-              <img src="deloite.png" alt="Deloitte Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Amazon">
-              <img src="amazonlogo.png" alt="Amazon Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Disney">
-              <img src="disneylogo.png" alt="Disney Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Microsoft">
-              <img
-                src="mic123.png"
-                alt="Microsoft Logo"
-                class="logo-image"
-              />
-            </div>
-            <div class="logo-item" title="TCS">
-              <img src="tcs345.png" alt="TCS Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="EY">
-              <img src="ey34.png" alt="EY Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Google">
-              <img src="googlelogo.png" alt="Google Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Cisco">
-              <img src="cis.png" alt="Cisco Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="OLA">
-              <img src="olalogo.png" alt="OLA Logo" class="logo-image" />
-            </div>
-
-            <!-- Set 2 (Duplicate for seamless loop) -->
-            <div class="logo-item" title="Deloitte">
-              <img src="del1.png" alt="Deloitte Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Amazon">
-              <img src="amazonlogo.png" alt="Amazon Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Disney">
-              <img src="disneylogo.png" alt="Disney Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Microsoft">
-              <img
-                src="microsoftlogo.png"
-                alt="Microsoft Logo"
-                class="logo-image"
-              />
-            </div>
-            <div class="logo-item" title="TCS">
-              <img src="tcs345.png" alt="TCS Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="EY">
-              <img src="ey34.png" alt="EY Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Google">
-              <img src="googlelogo.png" alt="Google Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="Cisco">
-              <img src="cis.png" alt="Cisco Logo" class="logo-image" />
-            </div>
-            <div class="logo-item" title="OLA">
-              <img src="olalogo.png" alt="OLA Logo" class="logo-image" />
+              <!-- Set 2 (Duplicate for seamless loop) -->
+              <div class="logo-item" title="Deloitte">
+                <img src="del1.png" alt="Deloitte Logo" class="logo-image" />
+              </div>
+              <div class="logo-item" title="Amazon">
+                <img
+                  src="amazonlogo.png"
+                  alt="Amazon Logo"
+                  class="logo-image"
+                />
+              </div>
+              <div class="logo-item" title="Disney">
+                <img
+                  src="disneylogo.png"
+                  alt="Disney Logo"
+                  class="logo-image"
+                />
+              </div>
+              <div class="logo-item" title="Microsoft">
+                <img
+                  src="microsoftlogo.png"
+                  alt="Microsoft Logo"
+                  class="logo-image"
+                />
+              </div>
+              <div class="logo-item" title="TCS">
+                <img src="tcs345.png" alt="TCS Logo" class="logo-image" />
+              </div>
+              <div class="logo-item" title="EY">
+                <img src="ey34.png" alt="EY Logo" class="logo-image" />
+              </div>
+              <div class="logo-item" title="Google">
+                <img
+                  src="googlelogo.png"
+                  alt="Google Logo"
+                  class="logo-image"
+                />
+              </div>
+              <div class="logo-item" title="Cisco">
+                <img src="cis.png" alt="Cisco Logo" class="logo-image" />
+              </div>
+              <div class="logo-item" title="OLA">
+                <img src="olalogo.png" alt="OLA Logo" class="logo-image" />
+              </div>
             </div>
           </div>
         </div>
