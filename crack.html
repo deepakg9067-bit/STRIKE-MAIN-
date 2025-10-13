@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real Diwali Fireworks Show</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        height: 100vh;
+        background: radial-gradient(ellipse at bottom, #0b132b 0%, #000 100%);
+        overflow: hidden;
+        position: relative;
+        font-family: "Poppins", sans-serif;
+        color: #fff;
+      }
+
+      h1 {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 3rem;
+        text-align: center;
+        color: #ffd700;
+        text-shadow: 0 0 20px #ff0, 0 0 40px #ff6600, 0 0 60px #f00;
+        animation: glow 3s infinite alternate;
+        z-index: 10;
+      }
+
+      @keyframes glow {
+        0% {
+          text-shadow: 0 0 15px #ffcc00, 0 0 30px #ff6600;
+        }
+        100% {
+          text-shadow: 0 0 40px #fff700, 0 0 70px #ff3300;
+        }
+      }
+
+      /* Background stars */
+      .stars::before {
+        content: "";
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: transparent;
+        box-shadow: 10vw 5vh #fff, 20vw 25vh #fff, 50vw 10vh #fff,
+          60vw 30vh #fff, 80vw 40vh #fff, 15vw 60vh #fff, 90vw 80vh #fff,
+          30vw 70vh #fff;
+        animation: blink 3s infinite alternate;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 0.5;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* Firework rocket */
+      .rocket {
+        position: absolute;
+        bottom: 0;
+        width: 4px;
+        height: 100px;
+        background: linear-gradient(to top, orange, yellow);
+        border-radius: 50%;
+        animation: shoot 3s ease-in-out forwards;
+      }
+
+      @keyframes shoot {
+        0% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        80% {
+          transform: translateY(-65vh);
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-65vh);
+        }
+      }
+
+      /* Explosion */
+      .explosion {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        animation: explode 1.5s ease-out forwards;
+      }
+
+      @keyframes explode {
+        0% {
+          opacity: 1;
+          transform: scale(0);
+          box-shadow: 0 0 30px #fff;
+        }
+        50% {
+          box-shadow: 0 -40px 6px var(--color1), 0 40px 6px var(--color2),
+            40px 0 6px var(--color3), -40px 0 6px var(--color4),
+            30px 30px 6px var(--color5), -30px 30px 6px var(--color1),
+            30px -30px 6px var(--color2), -30px -30px 6px var(--color3);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(1.5);
+          box-shadow: 0 -80px 2px transparent, 0 80px 2px transparent,
+            80px 0 2px transparent, -80px 0 2px transparent;
+        }
+      }
+
+      /* Spark trails */
+      .spark {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: #fff;
+        border-radius: 50%;
+        opacity: 0;
+        animation: spark 1.8s ease-out forwards;
+      }
+
+      @keyframes spark {
+        0% {
+          opacity: 1;
+          transform: translate(0, 0) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(var(--tx), var(--ty)) scale(0.2);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stars"></div>
+    <h1>🎇 DIWALI STRIKE 🎇</h1>
+
+    <script>
+      function createFirework(x, delay = 0) {
+        const rocket = document.createElement("div");
+        rocket.className = "rocket";
+        rocket.style.left = `${x}%`;
+        rocket.style.animationDelay = `${delay}s`;
+        document.body.appendChild(rocket);
+
+        setTimeout(() => {
+          rocket.remove();
+          createExplosion(x);
+        }, (3 + delay) * 1000);
+      }
+
+      function createExplosion(x) {
+        const explosion = document.createElement("div");
+        explosion.className = "explosion";
+        explosion.style.left = `${x}%`;
+        explosion.style.top = `${Math.random() * 40 + 10}vh`;
+        explosion.style.setProperty("--color1", randomColor());
+        explosion.style.setProperty("--color2", randomColor());
+        explosion.style.setProperty("--color3", randomColor());
+        explosion.style.setProperty("--color4", randomColor());
+        explosion.style.setProperty("--color5", randomColor());
+        document.body.appendChild(explosion);
+        explosion.addEventListener("animationend", () => explosion.remove());
+
+        for (let i = 0; i < 20; i++) createSpark(x);
+      }
+
+      function createSpark(x) {
+        const spark = document.createElement("div");
+        spark.className = "spark";
+        const tx = (Math.random() - 0.5) * 200;
+        const ty = (Math.random() - 0.5) * 200;
+        spark.style.setProperty("--tx", `${tx}px`);
+        spark.style.setProperty("--ty", `${ty}px`);
+        spark.style.left = `${x}%`;
+        spark.style.top = `${Math.random() * 40 + 10}vh`;
+        document.body.appendChild(spark);
+        spark.addEventListener("animationend", () => spark.remove());
+      }
+
+      function randomColor() {
+        const colors = ["#ff0", "#f00", "#0ff", "#0f0", "#f0f", "#ffa500"];
+        return colors[Math.floor(Math.random() * colors.length)];
+      }
+
+      // Grand opening burst
+      setTimeout(() => createFirework(50), 500);
+
+      // Continuous fireworks
+      setInterval(() => {
+        const x = Math.random() * 80 + 10;
+        createFirework(x);
+      }, 2000);
+    </script>
+  </body>
+</html>
