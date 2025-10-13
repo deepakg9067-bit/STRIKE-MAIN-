@@ -1,0 +1,197 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #940d0d;
+}
+.container {
+  position: absolute;
+  width: 100%;
+  height: 50%;
+  /* border: 2px solid blue; */
+  transform: translateY(120px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.container .diya {
+  position: absolute;
+  width: 350px;
+  height: 300px;
+  /* border: 1px solid black; */
+}
+.container .diya div {
+  position: absolute;
+  left: 0;
+}
+.container .diya .half {
+  width: 350px;
+  height: 150px;
+  bottom: 0;
+  border-left: 2px solid #cc6401;
+  border-right: 2px solid #cc6401;
+  border-bottom: 8px solid #cc6401;
+  border-radius: 0 0 200px 200px;
+  background: radial-gradient(#ff6200, #630202);
+}
+.container .diya .circle {
+  width: 350px;
+  height: 300px;
+  border: 20px solid #ff7b00;
+  border-radius: 50%;
+  transform: rotateX(100deg);
+  background: #750404;
+  overflow: hidden;
+}
+.container .diya .circle .bg {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ff5e00;
+  border-radius: 50%;
+  bottom: 50px;
+  filter: blur(4px);
+}
+.container .diya .thread {
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  width: 10px;
+  height: 50px;
+  background: #e19b6d;
+  border-radius: 30px;
+}
+.container .diya .light {
+  position: absolute;
+  top: 6%;
+  left: 43%;
+  width: 60px;
+  height: 120px;
+  background: linear-gradient(white 70%, #f8c859, transparent);
+  border-radius: 50%;
+  filter: blur(1px);
+  box-shadow: 0 0 5px #fff769, 0 0 25px #fff769, 0 0 50px #fff769,
+    0 0 250px #fff769;
+  transform-origin: bottom;
+  animation: animate 3s linear infinite;
+}
+@keyframes animate {
+  0%,
+  100% {
+    transform: rotate(10deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+.container .diya .shadow {
+  position: absolute;
+  top: 52%;
+  filter: blur(65px);
+  width: 350px;
+  height: 300px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  transform: rotateX(100deg);
+}
+
+.text {
+  position: absolute;
+  width: 100%;
+  height: 70%;
+  /* background: #000; */
+  top: 0;
+  left: 0;
+}
+.text h2 {
+  position: absolute;
+  color: #f69449;
+  top: 25%;
+  left: 32%;
+  text-transform: uppercase;
+  font-size: 5.5em;
+  font-family: monospace;
+  opacity: 0;
+  animation: text 4s ease-in-out forwards;
+}
+@keyframes text {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.text .box {
+  position: absolute;
+  top: -90%;
+  left: 25%;
+  border: 20px solid #ff1100;
+
+  width: 670px;
+  height: 670px;
+  border-radius: 50%;
+  background: #260000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: scale(0);
+  animation: box 5s ease-in-out forwards;
+  animation-delay: 5s;
+}
+@keyframes box {
+  0% {
+    transform: scale(0);
+  }
+  100% {
+    transform: scale(1.35);
+  }
+}
+.text .box div {
+  position: absolute;
+  width: 620px;
+  height: 620px;
+  border: 15px solid #670707;
+  border-radius: 50%;
+}
+.container .diya:nth-child(2) {
+  transform: none;
+  z-index: -1;
+  animation: move 5s linear forwards;
+}
+@keyframes move {
+  0% {
+    transform: none;
+  }
+  100% {
+    transform: translateX(-250px) scale(0.7);
+  }
+}
+
+.container .diya:nth-child(3) {
+  transform: none;
+  z-index: -1;
+  animation: move1 5s linear forwards;
+}
+@keyframes move1 {
+  0% {
+    transform: none;
+  }
+  100% {
+    transform: translateX(250px) scale(0.7);
+  }
+}
