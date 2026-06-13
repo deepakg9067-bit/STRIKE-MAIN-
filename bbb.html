@@ -14,12 +14,20 @@
         padding: 0;
         box-sizing: border-box;
       }
+
+      /* Minimal body style to ensure black background */
       body {
-        font-family: "Bebas Neue", sans-serif;
         background: #000;
-        color: #fff;
         overflow-x: hidden;
         min-height: 100vh;
+      }
+
+      /* Applying original body styles to the new diwaliii section */
+      .diwaliii {
+        font-family: "Bebas Neue", sans-serif;
+        color: #fff;
+        min-height: 100vh;
+        width: 100vw;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -27,7 +35,7 @@
       }
 
       /* GLOW */
-      .glow {
+      .diwaliii .glow {
         position: fixed;
         top: 0;
         left: 50%;
@@ -58,13 +66,13 @@
       }
 
       /* MAIN */
-      main {
+      .diwaliii main {
         height: fit-content;
         width: 100%;
         padding: 10px;
       }
 
-      .section1 {
+      .diwaliii .section1 {
         width: 100%;
         height: fit-content;
         display: flex;
@@ -74,7 +82,7 @@
         padding: 20px 20px;
       }
 
-      .section1 .top {
+      .diwaliii .section1 .top {
         max-width: 1300px;
         margin: 0 auto;
         padding: 10px 0;
@@ -82,19 +90,19 @@
         text-align: center;
       }
 
-      .section1 .top h2 {
+      .diwaliii .section1 .top h2 {
         font-size: 8vh;
         margin-bottom: 10px;
       }
 
-      .section1 .top h2 span {
+      .diwaliii .section1 .top h2 span {
         background: #f8c900;
         border-radius: 40px;
         padding: 5px 30px;
         color: #000;
       }
 
-      .strike {
+      .diwaliii .strike {
         width: 100%;
         display: flex;
         flex-direction: column;
@@ -102,7 +110,7 @@
         margin-bottom: 20px;
       }
 
-      .strike h1 {
+      .diwaliii .strike h1 {
         font-size: 10vh;
         line-height: 1;
         /* -webkit-text-stroke: 12px #ffffff; */
@@ -132,7 +140,7 @@
       }
 
       /* Container for Diyas */
-      .container {
+      .diwaliii .container {
         position: relative;
         width: 100%;
         height: 50vh;
@@ -142,18 +150,18 @@
         margin-top: 20px;
       }
 
-      .container .diya {
+      .diwaliii .container .diya {
         position: absolute;
         width: 350px;
         height: 300px;
       }
 
-      .container .diya div {
+      .diwaliii .container .diya div {
         position: absolute;
         left: 0;
       }
 
-      .container .diya .half {
+      .diwaliii .container .diya .half {
         width: 350px;
         height: 150px;
         bottom: 0;
@@ -164,7 +172,7 @@
         background: radial-gradient(#ff6200, #630202);
       }
 
-      .container .diya .circle {
+      .diwaliii .container .diya .circle {
         width: 350px;
         height: 300px;
         border: 20px solid #ff7b00;
@@ -174,7 +182,7 @@
         overflow: hidden;
       }
 
-      .container .diya .circle .bg {
+      .diwaliii .container .diya .circle .bg {
         position: absolute;
         left: 0;
         width: 100%;
@@ -185,7 +193,7 @@
         filter: blur(4px);
       }
 
-      .container .diya .thread {
+      .diwaliii .container .diya .thread {
         position: absolute;
         top: 35%;
         left: 50%;
@@ -195,7 +203,7 @@
         border-radius: 30px;
       }
 
-      .container .diya .light {
+      .diwaliii .container .diya .light {
         position: absolute;
         top: 6%;
         left: 43%;
@@ -220,7 +228,7 @@
         }
       }
 
-      .container .diya .shadow {
+      .diwaliii .container .diya .shadow {
         position: absolute;
         top: 52%;
         filter: blur(65px);
@@ -231,10 +239,10 @@
         transform: rotateX(100deg);
       }
 
-      .container .diya:nth-child(1) {
+      .diwaliii .container .diya:nth-child(1) {
       }
 
-      .container .diya:nth-child(2) {
+      .diwaliii .container .diya:nth-child(2) {
         animation: move 5s linear forwards;
         z-index: -1;
       }
@@ -248,7 +256,7 @@
         }
       }
 
-      .container .diya:nth-child(3) {
+      .diwaliii .container .diya:nth-child(3) {
         animation: move1 5s linear forwards;
         z-index: -1;
       }
@@ -264,54 +272,54 @@
 
       /* Responsive */
       @media (max-width: 768px) {
-        main {
+        .diwaliii main {
           padding: 5px;
         }
-        .section1 {
+        .diwaliii .section1 {
           padding: 10px 10px;
         }
-        .section1 .top {
+        .diwaliii .section1 .top {
           padding: 5px 0;
         }
-        .section1 .top h2 {
+        .diwaliii .section1 .top h2 {
           font-size: 6vh;
           margin-bottom: 5px;
         }
-        .strike {
+        .diwaliii .strike {
           margin-bottom: 10px;
         }
-        .strike h1 {
+        .diwaliii .strike h1 {
           font-size: 6vh;
           -webkit-text-stroke: 1px #ffffff;
         }
-        .container {
+        .diwaliii .container {
           height: 30vh;
           margin-top: 10px;
         }
-        .container .diya {
+        .diwaliii .container .diya {
           width: 200px;
           height: 150px;
         }
-        .container .diya .half {
+        .diwaliii .container .diya .half {
           width: 200px;
           height: 75px;
           border-bottom: 5px solid #cc6401;
         }
-        .container .diya .circle {
+        .diwaliii .container .diya .circle {
           width: 200px;
           height: 150px;
           border: 10px solid #ff7b00;
         }
-        .container .diya .circle .bg {
+        .diwaliii .container .diya .circle .bg {
           bottom: 25px;
         }
-        .container .diya .thread {
+        .diwaliii .container .diya .thread {
           width: 6px;
           height: 30px;
           top: 35%;
           left: 50%;
         }
-        .container .diya .light {
+        .diwaliii .container .diya .light {
           width: 40px;
           height: 80px;
           top: 6%;
@@ -319,13 +327,13 @@
           box-shadow: 0 0 3px #fff769, 0 0 15px #fff769, 0 0 30px #fff769,
             0 0 150px #fff769;
         }
-        .container .diya .shadow {
+        .diwaliii .container .diya .shadow {
           width: 200px;
           height: 150px;
           top: 52%;
           filter: blur(35px);
         }
-        .container .diya:nth-child(2) {
+        .diwaliii .container .diya:nth-child(2) {
           animation: move 5s linear forwards;
         }
         @keyframes move {
@@ -336,7 +344,7 @@
             transform: translateX(-150px) scale(0.5);
           }
         }
-        .container .diya:nth-child(3) {
+        .diwaliii .container .diya:nth-child(3) {
           animation: move1 5s linear forwards;
         }
         @keyframes move1 {
@@ -351,49 +359,51 @@
     </style>
   </head>
   <body>
-    <!-- Glow Background -->
-    <div class="glow"></div>
+    <section class="diwaliii">
+      <!-- Glow Background -->
+      <div class="glow"></div>
 
-    <!-- MAIN -->
-    <main>
-      <section class="section1">
-        <div class="top">
-          <h2><span>Diwali Special</span></h2>
-          <div class="strike">
-            <h1>THIS YEAR LETS CELEBRATE WITH STRIKE</h1>
-          </div>
-        </div>
-        <!-- Diyas Container -->
-        <section class="container">
-          <div class="diya">
-            <div class="half"></div>
-            <div class="circle">
-              <div class="bg"></div>
+      <!-- MAIN -->
+      <main>
+        <section class="section1">
+          <div class="top">
+            <h2><span>Diwali Special</span></h2>
+            <div class="strike">
+              <h1>THIS YEAR LETS CELEBRATE WITH STRIKE</h1>
             </div>
-            <div class="thread"></div>
-            <div class="light"></div>
-            <div class="shadow"></div>
           </div>
-          <div class="diya">
-            <div class="half"></div>
-            <div class="circle">
-              <div class="bg"></div>
+          <!-- Diyas Container -->
+          <section class="container">
+            <div class="diya">
+              <div class="half"></div>
+              <div class="circle">
+                <div class="bg"></div>
+              </div>
+              <div class="thread"></div>
+              <div class="light"></div>
+              <div class="shadow"></div>
             </div>
-            <div class="thread"></div>
-            <div class="light"></div>
-            <div class="shadow"></div>
-          </div>
-          <div class="diya">
-            <div class="half"></div>
-            <div class="circle">
-              <div class="bg"></div>
+            <div class="diya">
+              <div class="half"></div>
+              <div class="circle">
+                <div class="bg"></div>
+              </div>
+              <div class="thread"></div>
+              <div class="light"></div>
+              <div class="shadow"></div>
             </div>
-            <div class="thread"></div>
-            <div class="light"></div>
-            <div class="shadow"></div>
-          </div>
+            <div class="diya">
+              <div class="half"></div>
+              <div class="circle">
+                <div class="bg"></div>
+              </div>
+              <div class="thread"></div>
+              <div class="light"></div>
+              <div class="shadow"></div>
+            </div>
+          </section>
         </section>
-      </section>
-    </main>
+      </main>
+    </section>
   </body>
 </html>
